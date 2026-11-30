@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.e56866ea.css",
-    "main.js": "/static/js/main.49f94ff1.js",
+    "main.css": "/static/css/main.2fc0c4b6.css",
+    "main.js": "/static/js/main.0166bae2.js",
     "static/media/DSC05468.JPG": "/static/media/DSC05468.f77ce46469f30a1d3972.JPG",
     "static/media/VIDEO-2025-05-03-18-01-59.mov": "/static/media/VIDEO-2025-05-03-18-01-59.05505499f5c305a7b3e4.mov",
     "static/media/D820B446-EECC-4528-B9C8-F67EE6B7C604.PNG": "/static/media/D820B446-EECC-4528-B9C8-F67EE6B7C604.75944834472ae6d8cc0e.PNG",
@@ -15,18 +15,18 @@
     "static/media/IMG_20160811_092944.jpg": "/static/media/IMG_20160811_092944.2513d148420960745b13.jpg",
     "static/media/IMG_20190307_100421.jpg": "/static/media/IMG_20190307_100421.c29a43c7e27b38156b72.jpg",
     "static/media/2016-05-12_11.47.02.jpg": "/static/media/2016-05-12_11.47.02.7e9401a8fa16aa2e9e20.jpg",
-    "static/media/fa-solid-900.woff2": "/static/media/fa-solid-900.ce9a3fa740bd60b4ac3b.woff2",
-    "static/media/fa-brands-400.woff2": "/static/media/fa-brands-400.f276979f97f1cf375d23.woff2",
+    "static/media/fa-solid-900.woff2": "/static/media/fa-solid-900.dcef2f69dbd5989a2e69.woff2",
+    "static/media/fa-brands-400.woff2": "/static/media/fa-brands-400.41062caea457897b1d3b.woff2",
     "static/media/1ba36d16-1c12-4ec1-b526-e0efd4f52dc0.JPG": "/static/media/1ba36d16-1c12-4ec1-b526-e0efd4f52dc0.8a70f8ed5ee2208100a4.JPG",
     "static/media/9d222b5a-ebf4-45b9-b199-846ee949dde6.JPG": "/static/media/9d222b5a-ebf4-45b9-b199-846ee949dde6.66b7d4f65daf24cbe7ff.JPG",
-    "static/media/fa-regular-400.woff2": "/static/media/fa-regular-400.cfbad32c79d9dda6af4a.woff2",
-    "static/media/fa-v4compatibility.woff2": "/static/media/fa-v4compatibility.296da06936a3373940c8.woff2",
+    "static/media/fa-regular-400.woff2": "/static/media/fa-regular-400.fa2e58edfd73d8341e07.woff2",
+    "static/media/fa-v4compatibility.woff2": "/static/media/fa-v4compatibility.2129bf071a83c1d49732.woff2",
     "index.html": "/index.html",
-    "main.e56866ea.css.map": "/static/css/main.e56866ea.css.map",
-    "main.49f94ff1.js.map": "/static/js/main.49f94ff1.js.map"
+    "main.2fc0c4b6.css.map": "/static/css/main.2fc0c4b6.css.map",
+    "main.0166bae2.js.map": "/static/js/main.0166bae2.js.map"
   },
   "entrypoints": [
-    "static/css/main.e56866ea.css",
-    "static/js/main.49f94ff1.js"
+    "static/css/main.2fc0c4b6.css",
+    "static/js/main.0166bae2.js"
   ]
 }
