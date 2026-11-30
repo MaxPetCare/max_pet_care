@@ -1,266 +1,111 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Max Pet Care Madurai – Boarding Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding Registration – Max Pet Care Madurai</title>
 <style>
-:root{--bg:#f6f4ef;--sf:#fff;--tx:#1f2a24;--mu:#6b7770;--bd:#e2ded5;--ac:#1f6f5c;--ac2:#e3f1ec;--bk:#f2c26b;--dg:#b3402f;--ok:#2e8b57;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--sf:#1e2521;--tx:#e8ece9;--mu:#9aa6a0;--bd:#323b36;--ac:#4fb59a;--ac2:#1f3029;--bk:#8a6a2b;--dg:#e07a68;--ok:#5cc08a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#151a17;--sf:#1e2521;--tx:#e8ece9;--mu:#9aa6a0;--bd:#323b36;--ac:#4fb59a;--ac2:#1f3029;--bk:#8a6a2b;--dg:#e07a68;--ok:#5cc08a;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-h1{font-size:18px;margin:0}h1 small{display:block;font-weight:400;color:var(--mu);font-size:12px}
-h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:14px;color:var(--ac)}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
-button,.btn{font:inherit;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:7px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
-button.on{background:var(--ac);color:#fff;border-color:var(--ac)}button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}button.dg{color:var(--dg)}
-main{padding:0 16px 40px;max-width:1200px;margin:0 auto}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{background:var(--ac2);border-radius:20px;padding:4px 12px;font-size:13px}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}
-.mt th,.mt td{border:1px solid var(--bd);text-align:center;font-size:11px;padding:0;min-width:30px;height:30px}
-.mt th.rn,.mt td.rn{text-align:left;padding:0 8px;min-width:130px;white-space:nowrap;position:sticky;left:0;background:var(--sf);font-size:12px}
-.mt td.b{background:var(--bk);cursor:pointer;font-weight:600;color:#1f2a24}.mt td.f{cursor:pointer}.mt td.f:hover{background:var(--ac2)}
-.mt tr.v td{font-weight:600;color:var(--ok)}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.room{border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--sf)}.room.o{border-color:var(--bk);background:color-mix(in srgb,var(--bk) 25%,var(--sf))}
-.tag{font-size:11px;color:var(--mu)}.ok{color:var(--ok);font-weight:600}
-input,select,textarea{font:inherit;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
-label{display:block;font-size:12px;color:var(--mu);margin-top:8px}label input[type=checkbox]{width:auto;margin-right:6px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;z-index:20}
-#md{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:640px;margin:auto}
-.note{background:var(--ac2);padding:8px 10px;border-radius:8px;font-size:13px;margin-top:8px}.warn{color:var(--dg);font-size:13px;margin-top:6px}
-.tc{max-height:300px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:13px}.tc li{margin-bottom:6px}
-.li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.st{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--ac2)}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;z-index:30}
-[hidden]{display:none!important}
-.pu{border-top:1px dashed var(--bd);margin-top:8px;padding-top:6px}.rooms{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}</style></head><body>
-<header><h1>Max Pet Care Madurai<small>Boarding Manager · 5 Premium + 3 Priority Care rooms</small></h1>
-<div><span class="chip" id="sync">…</span> <button onclick="openImport()">Import registrations</button> <button onclick="exportCsv()">Export CSV</button> <button class="pri" onclick="openBooking()">+ New booking</button></div></header>
-<nav id="nav"></nav><main id="app"></main>
-<div id="ov"><div id="md"></div></div><div id="toast"></div>
+:root{--bg:#f6f4ef;--sf:#fff;--tx:#1f2a24;--mu:#6b7770;--bd:#dcd8cd;--ac:#1f6f5c;--ac2:#e3f1ec;--dg:#b3402f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:6px 0}h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:18px 0 6px;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px}.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;margin-top:12px;font-weight:500;font-size:14px}small{display:block;color:var(--mu);font-weight:400}
+.r{color:var(--dg)}input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=file],select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff;color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:520px){.g2{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{font-weight:500;font-size:14px;padding:0}
+.opt{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px}.opt input{width:auto;margin:0}
+button{font:inherit;padding:11px 18px;border-radius:10px;border:1px solid var(--bd);background:#fff;cursor:pointer}button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.prog{display:flex;gap:6px;margin-bottom:14px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--bd)}.prog i.on{background:var(--ac)}
+.tc{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:6px 10px 6px 30px;font-size:14px;background:#fcfcfa}.tc li{margin:7px 0}
+.note{background:var(--ac2);padding:10px 12px;border-radius:8px;font-size:14px}.pet{border-top:3px solid var(--ac)}
+[hidden]{display:none!important}.err{color:var(--dg);font-size:14px;margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>Max Pet Care Madurai 🐾</h1>
+<p class="sub">Thank you for choosing Max Pet Care Madurai 😊💛 Kindly fill the registration form regarding boarding of your pet. Please read all the terms and conditions before submitting. <b>Your booking is confirmed only after the completion of the boarding form and our confirmation on WhatsApp.</b></p>
+<div class="tabs"><button id="mNew" class="on" type="button">New customer</button><button id="mRe" type="button">Returning customer</button></div>
+
+<form id="fn" novalidate>
+ <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+ <div class="step card" id="s0"></div><div class="step card" id="s1" hidden></div><div class="step card" id="s2" hidden></div><div class="step card" id="s3" hidden></div>
+</form>
+
+<form id="fr" class="card" hidden novalidate>
+ <h2>Returning customer</h2><p class="sub">Your details are already with us. Tell us the pet and the dates.</p>
+ <div id="rBox"></div><div id="rStay"></div>
+ <label>Booking advance payment screenshot<input type="file" data-f="advance" accept="image/*,application/pdf"></label>
+ <div class="row"><span></span><button class="pri" type="submit">Submit request</button></div><div class="err" id="rErr"></div>
+</form>
+
+<div id="done" class="card" hidden></div>
+</div>
 <script>
-const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const td=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
-const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-const diff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
-const fmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
-const dig=s=>String(s).replace(/\D/g,''),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const val=id=>($(id)?.value||'').trim();
-const ROOMS=[1,2,3,4,5].map(i=>({id:'P'+i,name:'Premium Room '+i,rate:550})).concat([1,2,3].map(i=>({id:'C'+i,name:'Priority Care Room '+i,rate:650})));
-const RM=id=>ROOMS.find(r=>r.id===id)||{name:id,rate:0};const acR=t=>t==='night'?150:250;const petRate=(m,r,t)=>t==='night'?350:(m>60?(r[0]==='P'?750:850):(r[0]==='P'?650:750));
+const CFG={endpoint:"https://script.google.com/macros/s/AKfycbzXV6teVPi94m8a9ttIjEm0t31w-dgeX335G7XJmuOHnt4D40DQTiZfcN5rBbW0cxF4KA/exec",ownerWhatsApp:"919952731063",upi:"9952731063@okbizaxis",payee:"MAX PET CARE MADURAI"};
 const TC=["Dogs coming to our hostel should be completely vaccinated. (DHLPP, Rabies, Bordatella, Corona etc.)","Dogs should be tick free to maintain the hostel's hygiene.","If your pet found with ticks or fleas, we do charge for tick treatment in our hostel premises and to other boarded dogs.","Healthy dogs are only taken into the hostel.","Pet shouldn't be ill with any known contagious viruses in the last 30 days.","Friendly dogs are preferable.","Complimentary vegetarian meals and eggs will be provided to your pet during their stay. For a non-vegetarian diet, you may supply raw meat, which we will store and cook fresh daily. Alternatively, if you prefer us to provide non-vegetarian meals, we offer only boneless chicken at an additional charge. Please note, the additional charge applies exclusively to boneless chicken. For pets on a specific dry food diet, you are required to supply the particular food at the time of boarding.","Regular Dry food, plate and water bowl of the dog should be brought to the hostel.","Yours pet's place will be available for use from 8:00 am on your arrival date and until 8.00pm on your departure. Therefore, we charge for the day in and out (any part of a day counts as a whole)","Check-in Before 8:00 PM will be considered as full day charge which includes free night stay.","Check-in after 8:00 PM will be considered as Night stay and we charge for the night stay.","We recommend bringing your pet's earlier to help them settle and experience a full day with us.","Pets Boarding late will be charged from the original date of booking.","Temperament / Condition of your pet must be in good condition and of good temperament when entering. In any event of your animal falling ill during boarding we reserve the right to call in a veterinary surgeon. All costs to be borne by the owner. This will include any veterinary call-out charges, transportation etc. We reserve the rights to refuse the boarding of your pet when we feel they are not suitable for Home Boarding.","During your pet's stay if your pet makes any injuries (attack, bite) to our caretaker, Owner will have to bear the medical expenses.","100% of boarding fees has to be paid before check-in.","Boarding fees has to be paid without any dispute.","Booking Advance payment is non-refundable.","Without any prior information if owner failed to pick up their pet for any reasons within the 3 days of notified date, Max Pet Care Madurai will proceed with considering the pet as an abandoned pet in which case, Max Pet Care Madurai has the right to take the dog to a third-party animal shelter and Owner will be charged for abandoning of pet under Section 11 of the Prevention of Cruelty to Animals Act, 1960 (PCA).","Your pet may be recorded on camera and its images or videos may be used for Max Pet Care Madurai's promotional material."];
-let S={clients:{},bookings:{},settings:{},updates:{}},DB=null,tab='month',mon=new Date(),selD=td(),curC=null,draft=null;
-const TABS=[['month','Monthly calendar'],['day','Daily view'],['list','Bookings'],['clients','Clients & pets'],['upd','Pet updates'],['set','Settings']];const getTC=()=>S.settings&&S.settings.tc?S.settings.tc.items:TC;
-function persist(){try{localStorage.setItem('mpc_v1',JSON.stringify(S))}catch(e){}}
-function slug(x){return String(x).toLowerCase().replace(/[^a-z0-9]/g,'')}
-const uk=(b,n,d)=>b+'_'+slug(n)+'_'+d,clean=o=>JSON.parse(JSON.stringify(o)),opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
-const busy=()=>{const a=document.activeElement;return a&&$('app').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)};
-const Q={};function cloud(k,f){Q[k]=(Q[k]||Promise.resolve()).then(f).catch(e=>toast('Cloud save failed: '+(e&&e.message||e)))}
-function put(c,o){S[c][o.id]=o;persist();if(DB){const x=clean(o);cloud(c+'/'+o.id,()=>DB.collection(c).doc(o.id).set(x))}return Promise.resolve()}
-function del(c,id){delete S[c][id];persist();if(DB)cloud(c+'/'+id,()=>DB.collection(c).doc(id).delete());return Promise.resolve()}
-function ask(t,yes,fn,back){M(`<h2>${t}</h2><div class=row><button onclick="${back||'closeM()'}">Cancel</button><button class=dg id=ask_ok>${yes}</button></div>`);$('ask_ok').onclick=fn}
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-const occ=(r,d)=>Object.values(S.bookings).find(b=>b.status!=='Cancelled'&&b.room===r&&b.in<=d&&d<b.out);
-const conflict=(r,i,o,ex)=>Object.values(S.bookings).some(b=>b.id!==ex&&b.status!=='Cancelled'&&b.room===r&&b.in<o&&i<b.out);
-const freeRooms=(i,o)=>ROOMS.filter(r=>!conflict(r.id,i,o));
-function M(h){$('md').innerHTML=h;$('ov').style.display='flex'}function closeM(){$('ov').style.display='none'}
-function render(){
- $('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('');
- $('sync').textContent=DB?'Cloud synced':'This device only';
- $('app').innerHTML={month:vMonth,day:vDay,list:vList,clients:vClients,set:vSet,upd:vUpd}[tab]();
-}
-function vMonth(){
- const y=mon.getFullYear(),m=mon.getMonth(),n=new Date(y,m+1,0).getDate();let nights=0,days='',rows='',vac='';
- for(let d=1;d<=n;d++){const ds=y+'-'+p2(m+1)+'-'+p2(d),w=new Date(y,m,d).getDay();days+=`<th title="${ds}">${d}<br><span class=tag>${'SMTWTFS'[w]}</span></th>`}
- const free=Array(n+1).fill(0);
- ROOMS.forEach(r=>{rows+=`<tr><td class=rn>${r.name}</td>`;
-  for(let d=1;d<=n;d++){const ds=y+'-'+p2(m+1)+'-'+p2(d),b=occ(r.id,ds);
-   if(b){nights++;rows+=`<td class=b title="${esc(b.petName)} – ${esc(b.owner)}" onclick="openDetail('${b.id}')">${esc(b.petName.slice(0,2))}</td>`}
-   else{free[d]++;rows+=`<td class=f onclick="openBooking({room:'${r.id}',inDate:'${ds}'})"></td>`}}
-  rows+='</tr>'});
- for(let d=1;d<=n;d++)vac+=`<td>${free[d]}</td>`;
- const nm=mon.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
- return `<div class=card><div class=li><div><button onclick="mon=new Date(${y},${m-1},1);render()">‹</button> <b>${nm}</b> <button onclick="mon=new Date(${y},${m+1},1);render()">›</button> <button onclick="mon=new Date();render()">Today</button></div>
- <div class=chips><span class=chip>Booked room-nights: ${nights}</span><span class=chip>Occupancy: ${Math.round(nights*100/(n*8))}%</span></div></div>
- <p class=tag>Yellow = booked (tap for details). Empty cell = vacant (tap to book). Bottom row = vacant rooms that day.</p>
- <div class=sc><table class=mt><tr><th class=rn>Room</th>${days}</tr>${rows}<tr class=v><td class=rn>Vacant rooms</td>${vac}</tr></table></div></div>`}
-const updMsg=u=>`Daily update for ${u.petName} (${fmt(u.date)}):\n${[u.food&&'Food: '+u.food,u.potty&&'Potty: '+u.potty,u.mood&&'Mood: '+u.mood].filter(Boolean).join(' | ')}${u.note?'\n'+u.note:''}\n– Max Pet Care Madurai`;
-function vDay(){
- const d=selD,bs=Object.values(S.bookings).filter(b=>b.status!=='Cancelled');
- const ci=bs.filter(b=>b.in===d).length,co=bs.filter(b=>b.out===d).length;let o=0,pend=0;
- const live=b=>(b.status==='Checked-in'||b.status==='Booked')&&d<=td();
- const cards=ROOMS.map(r=>{const b=occ(r.id,d);if(b)o++;
-  if(!b)return `<div class=room><b>${r.name}</b><br><span class=ok>Vacant</span><br><button onclick="openBooking({room:'${r.id}',inDate:'${d}'})">Book</button></div>`;
-  const forms=live(b)?(b.pets||[b.petName]).map((n,i)=>{const u=S.updates[uk(b.id,n,d)],k=b.id+'_'+i;if(!u)pend++;
-   return `<div class=pu><b>${esc(n)}</b> ${u?'<span class=ok>✓ updated</span>':'<span class=tag>pending</span>'}<div class=g><label>Food<select id="uf_${k}">${opt(['','Ate well','Ate less','Skipped'],u&&u.food)}</select></label><label>Potty<select id="up_${k}">${opt(['','Normal','Loose','Not yet'],u&&u.potty)}</select></label><label>Mood<select id="um_${k}">${opt(['','Happy','Calm','Anxious','Low energy'],u&&u.mood)}</select></label></div><label>Note / activity<input id="un_${k}" value="${esc(u?u.note:'')}"></label><div class=row style="margin-top:6px"><button class=pri onclick="saveUpd('${b.id}',${i},'${d}')">Save</button>${u?`<a class=btn target=_blank rel=noopener href="https://wa.me/91${dig(b.phone).slice(-10)}?text=${encodeURIComponent(updMsg(u))}">Send on WhatsApp</a>`:''}</div></div>`}).join(''):`<p class=tag>${b.status==='Requested'?'Awaiting your confirmation':'Updates start once the booking date arrives'}</p>`;
-  return `<div class="room o"><div class=li><b>${r.name}</b><span class=st>${b.status}</span></div><span onclick="openDetail('${b.id}')" style="cursor:pointer"><b>${esc(b.petName)}</b> · ${esc(b.owner)}<br><span class=tag>${esc(b.phone)} · out ${fmt(b.out)}</span></span>${forms}</div>`}).join('');
- return `<div class=card><div class=li><div><button onclick="selD=addD(selD,-1);render()">‹</button> <input type=date value="${d}" style="width:auto" onchange="selD=this.value||td();render()"> <button onclick="selD=addD(selD,1);render()">›</button> <button onclick="selD=td();render()">Today</button></div>
- <div class=chips><span class=chip>Occupied ${o}/8</span><span class=chip>Vacant ${8-o}</span><span class=chip>Check-ins ${ci}</span><span class=chip>Check-outs ${co}</span><span class=chip>Updates pending ${pend}</span></div></div></div>
- <div class=rooms>${cards}</div>
- <div class=card style="margin-top:12px"><b>Customer calling? Check a date range</b><div class=g><label>From<input type=date id=q_in value="${d}"></label><label>To (check-out)<input type=date id=q_out value="${addD(d,1)}"></label></div>
- <div class=row><button class=pri onclick="rangeCheck()">Check vacancy</button></div><div id=q_res></div></div>`}
-function saveUpd(bid,i,d){const b=S.bookings[bid],n=(b.pets||[b.petName])[i],k=bid+'_'+i;const u={id:uk(bid,n,d),bid,petName:n,owner:b.owner,phone:b.phone,room:b.room,date:d,food:val('uf_'+k),potty:val('up_'+k),mood:val('um_'+k),note:val('un_'+k),saved:new Date().toISOString()};
- if(!u.food&&!u.potty&&!u.mood&&!u.note){toast('Nothing to save');return}put('updates',u);toast('Saved update for '+n);render()}
-let uP='',uF=addD(td(),-6),uT=td();
-const filtUpd=()=>Object.values(S.updates).filter(u=>u.date>=uF&&u.date<=uT&&(!uP||u.petName===uP)).sort((x,y)=>x.petName.localeCompare(y.petName)||(x.date<y.date?1:-1));
-function vUpd(){const names=[...new Set(Object.values(S.updates).map(u=>u.petName))].sort(),a=filtUpd();
- return `<div class=card><div class=g><label>Pet<select onchange="uP=this.value;render()"><option value="">All pets</option>${names.map(n=>`<option ${uP===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${inp('uf','From',uF,'date','onchange="uF=this.value||uF;render()"')}${inp('ut','To',uT,'date','onchange="uT=this.value||uT;render()"')}</div><div class=row><button onclick="exportUpd()">Export CSV</button></div></div>
- <div class="card sc"><table><tr><th align=left>Pet</th><th align=left>Date</th><th align=left>Room</th><th align=left>Food</th><th align=left>Potty</th><th align=left>Mood</th><th align=left>Note</th><th></th></tr>${a.map(u=>`<tr><td><b>${esc(u.petName)}</b><br><span class=tag>${esc(u.owner)}</span></td><td>${fmt(u.date)}</td><td>${RM(u.room).name}</td><td>${esc(u.food)}</td><td>${esc(u.potty)}</td><td>${esc(u.mood)}</td><td>${esc(u.note)}</td><td><a class=btn target=_blank rel=noopener href="https://wa.me/91${dig(u.phone).slice(-10)}?text=${encodeURIComponent(updMsg(u))}">WhatsApp</a></td></tr>`).join('')||'<tr><td colspan=8 class=tag>No updates in this range. Add them from the Daily view.</td></tr>'}</table></div>`}
-async function exportUpd(){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const rows=[['Pet','Date','Owner','Room','Food','Potty','Mood','Note']].concat(filtUpd().map(u=>[u.petName,u.date,u.owner,RM(u.room).name,u.food,u.potty,u.mood,u.note]));
- try{const d=await claude.use('downloads');await d.save({filename:'pet-daily-updates.csv',data:rows.map(r=>r.map(q).join(',')).join('\n')})}catch(e){toast('Download not available here')}}
-function rangeCheck(){const i=val('q_in'),o=val('q_out');if(!i||o<=i){$('q_res').innerHTML='<p class=warn>Check-out must be after check-in.</p>';return}
- const f=freeRooms(i,o);$('q_res').innerHTML=f.length?`<p><b>${f.length} room(s) free</b> for ${diff(i,o)} night(s): ${f.map(r=>r.name+` <button onclick="openBooking({room:'${r.id}',inDate:'${i}',outDate:'${o}'})">Book</button>`).join('<br>')}</p>`:'<p class=warn>Fully booked for these dates.</p>'}
-let lf='upcoming',lq='';
-function vList(){const t=td();let a=Object.values(S.bookings).sort((x,y)=>x.in<y.in?-1:1);
- if(lf==='upcoming')a=a.filter(b=>b.out>t&&b.status!=='Cancelled');else if(lf==='past')a=a.filter(b=>b.out<=t).reverse();
- if(lq)a=a.filter(b=>(b.petName+b.owner+b.phone).toLowerCase().includes(lq.toLowerCase()));
- return `<div class=card><div class=g><label>Show<select onchange="lf=this.value;render()">${['upcoming','past','all'].map(x=>`<option ${lf===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Search pet / owner / phone<input value="${esc(lq)}" onchange="lq=this.value;render()"></label></div></div>`+
- (a.map(b=>`<div class="card li"><div><b>${esc(b.petName)}</b> · ${esc(b.owner)} <span class=st>${b.status}</span><br><span class=tag>${RM(b.room).name} · ${fmt(b.in)} → ${fmt(b.out)} (${b.nights}n) · ₹${b.total} · adv ₹${b.adv}</span></div><button onclick="openDetail('${b.id}')">Open</button></div>`).join('')||'<p class=tag>No bookings.</p>')}
-let cq='';
-function vClients(){let a=Object.values(S.clients).sort((x,y)=>x.name.localeCompare(y.name));
- if(cq)a=a.filter(c=>(c.name+c.phone+c.pets.map(p=>p.name).join()).toLowerCase().includes(cq.toLowerCase()));
- return `<div class=card><div class=li><label style="flex:1">Search client / pet / phone<input value="${esc(cq)}" onchange="cq=this.value;render()"></label><button onclick="openClient('')">+ Add client</button></div></div>`+
- (a.map(c=>{const st=Object.values(S.bookings).filter(b=>b.clientId===c.id&&b.status!=='Cancelled').length;
-  return `<div class="card li"><div><b>${esc(c.name)}</b> · ${esc(c.phone)}<br><span class=tag>Pets: ${c.pets.map(p=>esc(p.name)+(p.breed?' ('+esc(p.breed)+')':'')).join(', ')||'none'} · ${st} stay(s) · T&amp;C accepted ${c.tcDate?fmt(c.tcDate):'–'}</span></div><div><button onclick="openClient('${c.id}')">Edit</button> <button class=pri onclick="openBooking({clientId:'${c.id}'})">One-click rebook</button></div></div>`}).join('')||'<p class=tag>No clients yet.</p>')}
-const inp=(id,l,v='',t='text',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${esc(v)}" ${x}></label>`;
-let pk=1;
-const petBlock=k=>`<div class=card style="margin-top:8px"><h3 style="margin-top:0">Pet ${k+1} details</h3><div class=g>${inp('p'+k+'_name','Pet name')}${inp('p'+k+'_breed','Breed')}<label>Age – years<input id=p${k}_ay type=number min=0 step=1 oninput="autoRate()"></label><label>Age – months<input id=p${k}_am type=number min=0 max=11 oninput="autoRate()"></label><label>Gender<select id=p${k}_sex><option>Male</option><option>Female</option></select></label>${inp('p'+k+'_wt','Weight (kg)')}${inp('p'+k+'_vac','Last vaccination date','','date')}</div>
- <label>Vaccines given / tick-flea status<input id=p${k}_vc placeholder="Rabies, DHPP… tick-free?"></label><label>Food &amp; diet (veg / non-veg, timings, allergies)<input id=p${k}_food></label><label>Temperament &amp; habits<input id=p${k}_temp placeholder="Friendly, anxious, dog-aggressive…"></label><label>Medical conditions / medication<input id=p${k}_med></label></div>`;
-function readPet(k){const y=+val('p'+k+'_ay')||0,m=+val('p'+k+'_am')||0;return{name:val('p'+k+'_name'),breed:val('p'+k+'_breed'),ageM:y*12+m,age:(y?y+'y ':'')+(m?m+'m':''),sex:val('p'+k+'_sex'),wt:val('p'+k+'_wt'),vacDate:val('p'+k+'_vac'),vaccines:val('p'+k+'_vc'),food:val('p'+k+'_food'),temp:val('p'+k+'_temp'),med:val('p'+k+'_med')}}
-function chosen(){const ex=curC?[...document.querySelectorAll('.ep:checked')].map(e=>curC.pets[+e.value]):[];const nw=[];for(let k=0;k<pk;k++)if($('p'+k+'_name')&&val('p'+k+'_name'))nw.push(readPet(k));return{ex,nw}}
-function openBooking(o={}){
- curC=o.clientId?S.clients[o.clientId]:null;draft=null;pk=1;const r=o.room||'P1',i=o.inDate||td();
- M(`<h2>New booking</h2><div id=s1><label>Find a returning client – type client name, pet name or phone<input id=f_q autocomplete=off oninput="srch()" placeholder="Start typing…"></label><div id=sr></div>
- <label>Parent phone / WhatsApp number<input id=f_ph inputmode=tel placeholder="10-digit mobile" value="${curC?esc(curC.phone):''}" oninput="lookup()"></label><div id=cb></div>
- <h3>Stay</h3><div class=g><label>Stay type<select id=b_type onchange="typeCh()"><option value=day>Full day (8 AM – 8 AM)</option><option value=night>Night stay (8 PM – 8 AM)</option></select></label>
- <label>Room<select id=b_room onchange="autoRate()">${ROOMS.map(x=>`<option value="${x.id}" ${x.id===r?'selected':''}>${x.name}</option>`).join('')}</select></label>
- ${inp('b_in','Check-in date',i,'date')}${inp('b_out','Check-out date',o.outDate||addD(i,1),'date')}${inp('b_rate','Rate per day, all pets (₹) – auto, editable','','number','oninput="this.dataset.m=1;updAv()"')}${inp('b_adv','Advance received (₹)',0,'number')}
- <label style="margin-top:28px"><input type=checkbox id=b_ac onchange="updAv()"><span id=acl>AC add-on (+₹250/day)</span></label></div>${inp('b_notes','Notes')}<div id=av></div>
- <div class=row><button onclick="closeM()">Cancel</button><button class=pri onclick="step1()">Continue</button></div></div><div id=s2 hidden></div>`);
- $('b_in').oninput=()=>{if(val('b_type')==='night')$('b_out').value=addD(val('b_in'),1);updAv()};$('b_out').oninput=updAv;drawC();}
-function typeCh(){const n=val('b_type')==='night';$('acl').textContent=`AC add-on (+₹${acR(val('b_type'))}/${n?'night':'day'})`;if(n)$('b_out').value=addD(val('b_in'),1);delete $('b_rate').dataset.m;autoRate()}
-function autoRate(){const r=val('b_room'),t=val('b_type'),c=chosen(),a=c.ex.concat(c.nw);const sum=(a.length?a:[{ageM:24}]).reduce((x,p)=>x+petRate(p.ageM||24,r,t),0);if(!$('b_rate').dataset.m)$('b_rate').value=sum;updAv()}
-function updAv(){const i=val('b_in'),o=val('b_out'),r=val('b_room'),t=val('b_type');if(!i||!o||o<=i){$('av').innerHTML='';return}
- const c=chosen(),a=c.ex.concat(c.nw),young=a.some(p=>p.ageM&&p.ageM<6);const n=diff(i,o),tot=n*((+val('b_rate')||0)+($('b_ac').checked?acR(t):0));
- $('av').innerHTML=(conflict(r,i,o)?`<p class=warn>${RM(r).name} is already booked in this period. Free rooms: ${freeRooms(i,o).map(x=>x.name).join(', ')||'none'}.</p>`:`<div class=note>${n} ${t==='night'?'night':'day'}(s) · estimated total ₹${tot} · room is free</div>`)+(young&&r[0]==='P'?'<p class=warn>Pup under 6 months: Priority Care Room is recommended.</p>':'')}
-function srch(){const q=val('f_q').toLowerCase();if(q.length<2){$('sr').innerHTML='';return}
- const m=Object.values(S.clients).filter(c=>(c.name+' '+c.phone+' '+c.pets.map(p=>p.name).join(' ')).toLowerCase().includes(q)).slice(0,6);
- $('sr').innerHTML=m.map(c=>`<div class="note li"><span><b>${esc(c.name)}</b> · ${esc(c.phone)}<br><span class=tag>${c.pets.map(p=>esc(p.name)).join(', ')}</span></span><button onclick="selC('${c.id}')">Select</button></div>`).join('')||'<p class=tag>No match – fill in the new client details below.</p>'}
-function selC(id){curC=S.clients[id];$('f_ph').value=curC.phone;$('f_q').value='';$('sr').innerHTML='';drawC()}
-function lookup(){const ph=dig(val('f_ph')).slice(-10);const f=ph.length===10?Object.values(S.clients).find(c=>dig(c.phone).slice(-10)===ph)||null:null;if((f&&f.id)!==(curC&&curC.id)){curC=f;drawC()}}
-function addPet(){$('pbs').insertAdjacentHTML('beforeend',petBlock(pk));pk++}
-function drawC(){const c=curC;pk=1;let h='';
- if(c)h=`<div class=note>Returning client: <b>${esc(c.name)}</b>. Details are saved – tick the pet(s) staying, or add a new pet.</div>${c.pets.map((x,i)=>`<label><input type=checkbox class=ep value=${i} ${i===0?'checked':''} onchange="autoRate()">${esc(x.name)} <span class=tag>${esc(x.breed||'')} ${esc(x.age||'')}</span></label>`).join('')}<div id=pbs></div><div class=row style="justify-content:flex-start"><button onclick="addPet()">+ Add another pet</button></div>`;
- else h=`<h3>Pet parent (one-time details)</h3><div class=g>${inp('c_name','Full name')}${inp('c_email','Email')}${inp('c_em','Emergency contact name')}${inp('c_emp','Emergency contact phone')}${inp('c_vet','Regular vet (name / phone)')}</div><label>Address<textarea id=c_addr rows=2></textarea></label><div id=pbs>${petBlock(0)}</div><div class=row style="justify-content:flex-start"><button onclick="addPet()">+ Add another pet</button></div>`;
- $('cb').innerHTML=h;autoRate()}
-function err(t){let e=$('er');if(!e){e=document.createElement('p');e.id='er';e.className='warn';$('s1').appendChild(e)}e.textContent=t}
-function step1(){
- const ph=dig(val('f_ph')).slice(-10);if(ph.length!==10)return err('Enter a valid 10-digit phone number.');
- const d={type:val('b_type'),room:val('b_room'),in:val('b_in'),out:val('b_out'),rate:+val('b_rate')||0,ac:$('b_ac').checked,adv:+val('b_adv')||0,notes:val('b_notes')};
- if(!d.in||!d.out||d.out<=d.in)return err('Check-out must be after check-in.');
- if(conflict(d.room,d.in,d.out))return err('This room is already booked for those dates.');
- const c=curC?JSON.parse(JSON.stringify(curC)):{id:uid(),phone:ph,pets:[],visits:0};
- if(!curC){c.name=val('c_name');c.email=val('c_email');c.emName=val('c_em');c.emPhone=val('c_emp');c.vet=val('c_vet');c.address=val('c_addr');
-  if(!c.name||!c.address)return err('Enter parent name and address.')}
- const sel=curC?[...document.querySelectorAll('.ep:checked')].map(e=>curC.pets[+e.value].name):[];const nw=chosen().nw;
- if(!sel.length&&!nw.length)return err('Select a pet or enter a new pet name.');
- nw.forEach(x=>c.pets.push(x));draft={c,names:sel.concat(nw.map(x=>x.name)),d};
- if(!c.tcDate)showTC();else finish()}
-function showTC(){$('s1').hidden=true;const s=$('s2');s.hidden=false;
- s.innerHTML=`<h2>Terms &amp; Conditions</h2><p class=tag>Please read and accept before the booking is submitted.</p><div class=tc><ol>${getTC().map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
- <label><input type=checkbox id=t_ok>I have read and agree to the Terms &amp; Conditions of Max Pet Care Madurai.</label>${inp('t_sig','Type your full name as signature',draft.c.name)}<p id=t_er class=warn></p>
- <div class=row><button onclick="$('s2').hidden=true;$('s1').hidden=false">Back</button><button class=pri onclick="accept()">Accept &amp; submit booking</button></div>`}
-function accept(){if(!$('t_ok').checked||!val('t_sig')){$('t_er').textContent='Please tick the box and type your name to accept.';return}
- draft.c.tcDate=td();draft.c.tcSign=val('t_sig');finish()}
-async function finish(){const{c,names,d}=draft;c.visits=(c.visits||0)+1;await put('clients',c);
- const n=diff(d.in,d.out),b={id:uid(),clientId:c.id,pets:names,petName:names.join(' & '),owner:c.name,phone:c.phone,type:d.type,room:d.room,in:d.in,out:d.out,nights:n,rate:d.rate,ac:d.ac,total:n*(d.rate+(d.ac?acR(d.type):0)),adv:d.adv,notes:d.notes,status:'Booked',created:td(),logs:[]};
- await put('bookings',b);render();showMsg(b.id)}
-function msg(b){const nt=b.type==='night';return `Hello ${b.owner},\nYour ${nt?'night stay':'boarding'} booking for ${b.petName} at Max Pet Care Madurai is confirmed.\n\nBooking ID: ${b.id.toUpperCase()}\nRoom: ${RM(b.room).name}${b.ac?' (with AC)':''}\nCheck-in: ${fmt(b.in)}${b.inT?', '+b.inT:''}\nCheck-out: ${fmt(b.out)}${b.outT?', '+b.outT:''}\n${nt?'Nights':'Days'}: ${b.nights}\nTotal: ₹${b.total} | Advance paid: ₹${b.adv} | Balance: ₹${b.total-b.adv}\n\nTerms & Conditions:\n${getTC().map((t,i)=>(i+1)+'. '+t).join('\n')}\n\nBy leaving your pet with us you agree to these terms.\nThank you! – Max Pet Care Madurai`}
-function msgFor(b,st){const hi=`Hello ${b.owner},\n`,sg='\n\n– Max Pet Care Madurai',nm=b.petName;
- if(st==='Checked-in')return hi+`${nm} has been checked in at Max Pet Care Madurai on ${fmt(td())} and is settling into ${RM(b.room).name}. We will share daily updates.\nPlanned check-out: ${fmt(b.out)}${b.outT?', '+b.outT:''}.`+sg;
- if(st==='Checked-out')return hi+`${nm} has been checked out today (${fmt(td())}).\nTotal: ₹${b.total} | Paid: ₹${b.adv} | Balance: ₹${Math.max(0,b.total-b.adv)}\nThank you for choosing Max Pet Care Madurai – we loved having ${nm} with us! 🐾`+sg;
- if(st==='Cancelled')return hi+`Your booking for ${nm} (${fmt(b.in)} to ${fmt(b.out)}, Booking ID ${b.id.toUpperCase()}) has been cancelled. As per our terms, the booking advance is non-refundable. Please contact us if you would like to rebook.`+sg;
- return msg(b)}
-function showMsg(id,st){const b=S.bookings[id];st=st||'Booked';const m=msgFor(b,st),ph=dig(b.phone).slice(-10);
- M(`<h2>${st==='Booked'?'Booking confirmed ✓':'Message – '+st}</h2><p class=tag>Review, edit if needed, then send to the pet parent.</p><textarea id=mt rows=12 oninput="$('wal').href='https://wa.me/91${ph}?text='+encodeURIComponent(this.value)">${esc(m)}</textarea>
- <div class=row><button onclick="closeM()">Done</button><button onclick="cp()">Copy</button><a id=wal class="btn pri" style="background:var(--ac);color:#fff" target=_blank rel=noopener href="https://wa.me/91${ph}?text=${encodeURIComponent(m)}">Send on WhatsApp</a></div>`)}
-function cp(){const t=$('mt');t.select();try{navigator.clipboard.writeText(t.value);toast('Copied')}catch(e){document.execCommand('copy');toast('Copied')}}
-function openDetail(id){const b=S.bookings[id],c=S.clients[b.clientId],names=b.pets||[b.petName];
- const info=names.map(n=>{const pt=(c&&c.pets.find(x=>x.name===n))||{};return `<b>${esc(n)}</b>: ${[pt.breed,pt.age,pt.sex].filter(Boolean).map(esc).join(' · ')||'–'}<br>Food: ${esc(pt.food||'–')}<br>Temperament: ${esc(pt.temp||'–')}<br>Medical: ${esc(pt.med||'–')}<br>Vaccination: ${esc(pt.vaccines||'')} ${pt.vacDate?fmt(pt.vacDate):''}`}).join('<hr>');
- const U=Object.values(S.updates).filter(u=>u.bid===id).sort((x,y)=>x.date<y.date?1:-1).slice(0,6);
- M(`<h2>${esc(b.petName)} · ${esc(b.owner)}</h2><p>${RM(b.room).name}${b.ac?' + AC':''} · ${b.type==='night'?'Night stay':'Full day'}<br>${fmt(b.in)}${b.inT?' '+b.inT:''} → ${fmt(b.out)}${b.outT?' '+b.outT:''} (${b.nights})<br>Phone: ${esc(b.phone)}</p><div class=note>${info}</div>${b.reg?`<div class=note>${esc(b.reg)}</div>`:''}${(b.files||[]).filter(x=>/^https:/.test(x.url)).map(x=>`<a class=btn target=_blank rel=noopener href="${esc(x.url)}">${esc(x.f)}</a> `).join('')}
- <div class=g><label>Status<select id=d_st>${opt(['Requested','Booked','Checked-in','Checked-out','Cancelled'],b.status)}</select></label>${inp('d_adv','Advance received (₹)',b.adv,'number')}</div>${inp('d_n','Notes',b.notes)}<p class=tag>Total ₹${b.total} · Balance ₹${b.total-b.adv}. Changing the status offers a message to send to the parent.</p>
- <h3>Daily updates</h3>${U.map(u=>`<div class=tag>${fmt(u.date)} · ${esc(u.petName)}: ${[u.food,u.potty,u.mood].filter(Boolean).join(', ')} ${esc(u.note)}</div>`).join('')||'<p class=tag>None yet.</p>'}<button onclick="closeM();selD=td();tab='day';render()">Add today's updates in Daily view</button>
- <div class=row><button class=dg onclick="rm('${id}')">Delete</button><button onclick="editB('${id}')">Edit booking</button><button onclick="showMsg('${id}','${b.status==='Requested'?'Booked':b.status}')">Message</button><button onclick="closeM();openBooking({clientId:'${b.clientId}'})">Rebook</button><button class=pri onclick="saveD('${id}')">Save</button></div>`)}
-function editB(id){const b=S.bookings[id],c=S.clients[b.clientId],cur=b.pets||[b.petName];
- M(`<h2>Edit booking</h2><div class=g><label>Stay type<select id=eb_type><option value=day ${b.type!=='night'?'selected':''}>Full day</option><option value=night ${b.type==='night'?'selected':''}>Night stay</option></select></label><label>Room<select id=eb_room>${ROOMS.map(x=>`<option value="${x.id}" ${x.id===b.room?'selected':''}>${x.name}</option>`).join('')}</select></label>${inp('eb_in','Check-in date',b.in,'date')}${inp('eb_out','Check-out date',b.out,'date')}${inp('eb_rate','Rate per day, all pets (₹)',b.rate,'number')}${inp('eb_adv','Advance (₹)',b.adv,'number')}<label style="margin-top:28px"><input type=checkbox id=eb_ac ${b.ac?'checked':''}>AC add-on</label></div>
- ${c?'<h3>Pets in this booking</h3>'+c.pets.map(p=>`<label><input type=checkbox class=ebp value="${esc(p.name)}" ${cur.includes(p.name)?'checked':''}>${esc(p.name)}</label>`).join(''):''}<p id=eb_er class=warn></p>
- <div class=row><button onclick="openDetail('${id}')">Back</button><button class=pri onclick="saveB('${id}')">Save changes</button></div>`)}
-function saveB(id){const b=S.bookings[id],c=S.clients[b.clientId],i=val('eb_in'),o=val('eb_out'),r=val('eb_room'),t=val('eb_type'),E=x=>$('eb_er').textContent=x;
- if(!i||!o||o<=i)return E('Check-out must be after check-in.');if(conflict(r,i,o,id))return E('That room is already booked for these dates.');
- const pets=c?[...document.querySelectorAll('.ebp:checked')].map(e=>e.value):(b.pets||[b.petName]);if(!pets.length)return E('Select at least one pet.');
- Object.assign(b,{type:t,room:r,in:i,out:o,rate:+val('eb_rate')||0,adv:+val('eb_adv')||0,ac:$('eb_ac').checked,pets,petName:pets.join(' & '),nights:diff(i,o)});b.total=b.nights*(b.rate+(b.ac?acR(t):0));put('bookings',b);render();openDetail(id)}
-
-function vSet(){return `<div class=card><h3 style="margin-top:0">Terms &amp; Conditions (one clause per line)</h3><textarea id=tcx rows=12>${esc(getTC().join('\n'))}</textarea><div class=row><button onclick="resetTC()">Reset to default</button><button class=pri onclick="saveTC()">Save T&amp;C</button></div><p class=tag>Changes apply to new acceptances and all future messages.</p></div>
- <div class=card><h3 style="margin-top:0">Rate card in use</h3><p class=tag>Full day (8 AM–8 AM), 6 months–5 years: Premium ₹650, Priority Care ₹750<br>Above 5 years: Premium ₹750, Priority Care ₹850<br>Night stay (8 PM–8 AM): ₹350 any room<br>AC add-on: ₹250 per day, ₹150 per night (day AC rate is my assumption – confirm)<br>Pups under 6 months: Priority Care recommended</p></div>`}
-async function saveTC(){const it=val('tcx').split('\n').map(x=>x.trim()).filter(Boolean);if(!it.length)return;await put('settings',{id:'tc',items:it});toast('T&C saved');render()}
-async function resetTC(){await del('settings','tc');toast('Reset to default');render()}
-function saveD(id){const b=S.bookings[id],old=b.status;b.status=val('d_st');b.adv=+val('d_adv')||0;b.notes=val('d_n');put('bookings',b);render();toast('Saved');if(b.status!==old&&b.status!=='Requested')showMsg(id,b.status);else closeM()}
-function rm(id){const b=S.bookings[id];ask('Delete booking for '+esc(b.petName)+'?','Yes, delete',()=>{del('bookings',id);closeM();render();toast('Booking deleted')},`openDetail('${id}')`)}
-function openClient(id){const c=S.clients[id]||{name:'',phone:'',pets:[]};
- M(`<h2>${id?'Client details':'New client'}</h2><div class=g>${inp('ce_name','Full name',c.name)}${inp('ce_phone','WhatsApp number',c.phone,'tel')}${inp('ce_email','Email',c.email||'')}${inp('ce_em','Emergency contact name',c.emName||'')}${inp('ce_emp','Emergency contact phone',c.emPhone||'')}${inp('ce_vet','Family vet & clinic',c.vet||'')}${inp('ce_occ','Occupation',c.occupation||'')}</div><label>Address<textarea id=ce_addr rows=2>${esc(c.address||'')}</textarea></label>
- <p class=tag>Terms accepted: ${c.tcDate?fmt(c.tcDate)+' ('+esc(c.tcSign||'')+')':'not yet'}</p>
- ${id?`<h3>Pets</h3>${c.pets.map((p,i)=>`<div class="note li"><span><b>${esc(p.name)}</b> <span class=tag>${esc(p.breed||'')} ${esc(p.age||'')}</span></span><span><button onclick="editPet('${id}',${i})">Edit</button> <button class=dg onclick="delPet('${id}',${i})">Remove</button></span></div>`).join('')}<div class=row style="justify-content:flex-start"><button onclick="editPet('${id}',-1)">+ Add pet</button></div>`:''}
- <div class=row>${id?`<button class=dg onclick="delClient('${id}')">Delete client</button>`:''}<button onclick="closeM()">Close</button><button class=pri onclick="saveClient('${id}')">Save</button></div>`)}
-function saveClient(id){const ph=dig(val('ce_phone')).slice(-10);if(!val('ce_name')||ph.length!==10){toast('Enter name and a 10-digit phone number');return}
- if(Object.values(S.clients).find(x=>x.id!==id&&dig(x.phone).slice(-10)===ph)){toast('Another client already uses this number');return}
- const c=S.clients[id]||{id:uid(),pets:[],visits:0};Object.assign(c,{name:val('ce_name'),phone:ph,email:val('ce_email'),emName:val('ce_em'),emPhone:val('ce_emp'),vet:val('ce_vet'),occupation:val('ce_occ'),address:val('ce_addr')});
- put('clients',c);Object.values(S.bookings).filter(b=>b.clientId===c.id&&(b.owner!==c.name||b.phone!==c.phone)).forEach(b=>{b.owner=c.name;b.phone=c.phone;put('bookings',b)});toast('Saved');render();openClient(c.id)}
-function delClient(id){const c=S.clients[id];if(Object.values(S.bookings).some(b=>b.clientId===id&&!['Cancelled','Checked-out'].includes(b.status)&&b.out>=td())){toast('This client has active bookings. Cancel or delete them first.');return}
- ask('Delete client '+esc(c.name)+' and saved pet details?','Yes, delete',()=>{del('clients',id);closeM();render();toast('Client deleted')},`openClient('${id}')`)}
-function delPet(cid,i){const c=S.clients[cid];ask('Remove '+esc(c.pets[i].name)+'?','Yes, remove',()=>{c.pets.splice(i,1);put('clients',c);render();openClient(cid)},`openClient('${cid}')`)}
-function editPet(cid,i){const c=S.clients[cid],p=i>=0?c.pets[i]:{},m=p.ageM||0;
- M(`<h2>${i>=0?'Edit pet':'Add pet'} – ${esc(c.name)}</h2><div class=g>${inp('pe_name','Pet name',p.name||'')}${inp('pe_breed','Breed',p.breed||'')}<label>Sex<select id=pe_sex>${opt(['Male','Female'],p.sex)}</select></label>${inp('pe_dob','Date of birth',p.dob||'','date')}${inp('pe_col','Colour',p.colour||'')}${inp('pe_chip','Microchip number',p.microchip||'')}${inp('pe_ay','Age – years (if no DOB)',Math.floor(m/12),'number')}${inp('pe_am','Age – months',m%12,'number')}${inp('pe_wt','Weight (kg)',p.wt||'')}${inp('pe_vd','Last vaccination',p.vacDate||'','date')}</div>
- ${inp('pe_vc','Vaccines / tick status',p.vaccines||'')}<label>Food &amp; diet<textarea id=pe_food rows=2>${esc(p.food||'')}</textarea></label>${inp('pe_temp','Temperament',p.temp||'')}<label>Medical / health notes<textarea id=pe_med rows=2>${esc(p.med||'')}</textarea></label><p id=pe_er class=warn></p>
- <div class=row><button onclick="openClient('${cid}')">Back</button><button class=pri onclick="savePet('${cid}',${i})">Save pet</button></div>`)}
-function savePet(cid,i){const c=S.clients[cid];if(!val('pe_name')){$('pe_er').textContent='Enter the pet name.';return}
- const p=i>=0?c.pets[i]:{},old=p.name,dob=val('pe_dob'),m=dob?ageMo(dob):(+val('pe_ay')||0)*12+(+val('pe_am')||0);
- Object.assign(p,{name:val('pe_name'),breed:val('pe_breed'),sex:val('pe_sex'),dob,colour:val('pe_col'),microchip:val('pe_chip'),ageM:m,age:Math.floor(m/12)+'y '+(m%12)+'m',wt:val('pe_wt'),vacDate:val('pe_vd'),vaccines:val('pe_vc'),food:val('pe_food'),temp:val('pe_temp'),med:val('pe_med')});
- if(i<0)c.pets.push(p);else if(old&&old!==p.name)Object.values(S.bookings).filter(b=>b.clientId===cid&&(b.pets||[]).includes(old)).forEach(b=>{b.pets=b.pets.map(n=>n===old?p.name:n);b.petName=b.pets.join(' & ');put('bookings',b)});
- put('clients',c);render();toast('Pet saved');openClient(cid)}
-async function exportCsv(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
- const rows=[['Booking','Pet','Owner','Phone','Room','Check-in','Check-out','Nights','Total','Advance','Status']].concat(Object.values(S.bookings).sort((a,b)=>a.in<b.in?-1:1).map(b=>[b.id,b.petName,b.owner,b.phone,RM(b.room).name,b.in,b.out,b.nights,b.total,b.adv,b.status]));
- try{const d=await claude.use('downloads');await d.save({filename:'max-pet-care-bookings.csv',data:rows.map(r=>r.map(q).join(',')).join('\n')})}catch(e){toast('Download not available here')}}
-
-function parseCSV(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';r.push(row);row=[]}else f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
-const ageMo=d=>d?Math.max(0,Math.floor(diff(d,td())/30.44)):0;
-function openImport(){M(`<h2>Import registrations</h2><p class=tag>Open your Registrations Google Sheet, then File &rarr; Download &rarr; CSV. Choose that file here. Already-imported entries are skipped. New entries arrive as <b>Requested</b> bookings for you to review and confirm.</p><input type=file id=imp_f accept=".csv,text/csv"><div id=imp_r class=note hidden></div><div class=row><button onclick="closeM()">Close</button><button class=pri onclick="doImport()">Import</button></div>`)}
-async function doImport(){const f=$('imp_f').files[0];if(!f)return;const rows=parseCSV(await f.text()),h=rows.shift()||[],ji=h.indexOf('json');let ok=0,sk=0,bad=0;
- if(ji<0){$('imp_r').hidden=false;$('imp_r').textContent='This file has no "json" column. Use the CSV downloaded from the Registrations sheet.';return}
- for(const r of rows){try{const d=JSON.parse(r[ji]);if(Object.values(S.bookings).some(b=>b.ref===d.ref)){sk++;continue}await importOne(d);ok++}catch(e){bad++}}
- $('imp_r').hidden=false;$('imp_r').textContent=ok+' imported, '+sk+' already imported'+(bad?', '+bad+' could not be read':'');render()}
-const t12=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return(h%12||12)+':'+p2(m)+' '+(h<12?'AM':'PM')};
-async function importOne(d){const o=d.owner||{},ph=dig(o.phone).slice(-10);let c=Object.values(S.clients).find(x=>dig(x.phone).slice(-10)===ph);
- if(!c)c={id:uid(),phone:ph,name:o.name||('Client '+ph),pets:[],visits:0};
- if(d.type==='new'){Object.assign(c,{name:o.name||c.name,email:o.email,address:o.address,emName:o.emname,emPhone:o.emphone,vet:o.vet,occupation:o.occupation});if(d.tc&&d.tc.agreed){c.tcDate=(d.submitted||td()).slice(0,10);c.tcSign=d.tc.signedName}}
- const names=[];(d.pets||[]).forEach(p=>{let x=c.pets.find(q=>q.name.toLowerCase()===String(p.name).toLowerCase());
-  if(d.type==='new'){const m=ageMo(p.dob),dt=p.diet||{},food=[['Morning',dt.morning],['Afternoon',dt.afternoon],['Evening',dt.evening],['Night',dt.night]].filter(a=>a[1]).map(a=>a[0]+': '+a[1]).concat((p.walk&&p.walk.length)||p.walkOther?['Walk/potty: '+(p.walk||[]).concat(p.walkOther||[]).filter(Boolean).join(', ')]:[]).join(' | ');
-   const n={name:p.name,breed:p.breed,sex:p.sex,dob:p.dob,colour:p.colour,microchip:p.microchip,ageM:m,age:Math.floor(m/12)+'y '+(m%12)+'m',vacDate:p.vacDate,vaccines:'Card uploaded',food,temp:(p.temp||[]).concat(p.tempOther||[]).join(', ')+(p.anxiety?' · Separation anxiety: '+p.anxiety:''),med:'Health: '+p.health+' · History: '+p.history+' · Infections/allergies: '+p.allergies+' · Meds: '+(p.meds||'none')+' · Ticks: '+p.ticks+((p.tickTx||[]).length?' (treated: '+p.tickTx.join(', ')+')':'')+' · Boarded before: '+p.boarded};
-   if(x)Object.assign(x,n);else c.pets.push(n)}else if(!x)c.pets.push({name:p.name});names.push(p.name)});
- const s=d.stay||{};let i=s.in,out=s.out;if(out<=i)out=addD(i,1);const type=(s.inT||'')>='20:00'?'night':'day',want=/Priority/i.test(s.room)?'C':'P',ac=/AC/.test(s.room);
- const pool=ROOMS.filter(r=>r.id[0]===want);let rm=pool.find(r=>!conflict(r.id,i,out)),note='';if(!rm){rm=ROOMS.find(r=>!conflict(r.id,i,out));note=rm?'Preferred room type is full – allotted '+rm.name+'. ':'ROOM CONFLICT – no free room. ';rm=rm||pool[0]}
- const rate=names.reduce((a,n)=>{const p=c.pets.find(q=>q.name===n);return a+petRate((p&&p.ageM)||24,rm.id,type)},0),nn=diff(i,out);c.visits=(c.visits||0)+1;await put('clients',c);
- await put('bookings',{id:uid(),ref:d.ref,clientId:c.id,pets:names,petName:names.join(' & '),owner:c.name,phone:c.phone,type,room:rm.id,in:i,out,nights:nn,rate,ac,total:nn*(rate+(ac?acR(type):0)),adv:0,notes:note+(d.remarks||(d.tc&&d.tc.remarks)||''),status:'Requested',created:td(),logs:[],inT:t12(s.inT),outT:t12(s.outT),
-  reg:'Requested room: '+s.room+(o.reason?' · Reason: '+o.reason:'')+((s.bring&&s.bring.length)?' · Bringing: '+s.bring.join(', '):'')+(o.referral?' · Referral: '+o.referral:'')+(o.source?' · Found us via '+o.source:''),
-  files:(d.fileLinks||[]).map(l=>{const k=l.indexOf(': ');return{f:l.slice(0,k),url:l.slice(k+2)}})})}
-(function(){try{const l=localStorage.getItem('mpc_v1');if(l)S=JSON.parse(l);S.settings=S.settings||{};S.updates=S.updates||{}}catch(e){}render();
- (async()=>{try{if(!window.claude)return;DB=await claude.use('db');if(!DB)return;render();
-  for(const c of ['clients','bookings','settings','updates']){let first=true;DB.collection(c).onSnapshot(s=>{
-   if(first&&s.empty&&Object.keys(S[c]).length){first=false;Object.values(S[c]).forEach(o=>DB.collection(c).doc(o.id).set(clean(o)));return}
-   first=false;const m={};s.docs.forEach(d=>m[d.id]=JSON.parse(JSON.stringify(d.data())));S[c]=m;persist();if(!busy())render()},()=>{})}}catch(e){}})()})();
+const $=id=>document.getElementById(id);
+const L=(t,req,inner,hint='')=>`<label>${t}${req?' <b class="r">*</b>':''}${hint?`<small>${hint}</small>`:''}${inner}</label>`;
+const T=(k,t,req,type='text',hint='',ex='')=>L(t,req,`<input data-k="${k}" type="${type}" ${req?'required':''} ${ex}>`,hint);
+const TA=(k,t,req,hint='')=>L(t,req,`<textarea data-k="${k}" rows="2" ${req?'required':''}></textarea>`,hint);
+const FL=(f,t,req,hint='')=>L(t,req,`<input type="file" data-f="${f}" accept="image/*,application/pdf" ${req?'required':''}>`,hint);
+const R=(k,t,opts,n,hint='')=>`<fieldset><legend>${t} <b class="r">*</b>${hint?`<small>${hint}</small>`:''}</legend>${opts.map(o=>`<label class="opt"><input type="radio" name="${k}${n}" data-k="${k}" value="${o}" required> ${o}</label>`).join('')}</fieldset>`;
+const C=(k,t,opts,req,hint='')=>`<fieldset ${req?`data-req="${t}"`:''}><legend>${t}${req?' <b class="r">*</b>':''}${hint?`<small>${hint}</small>`:''}</legend>${opts.map(o=>`<label class="opt"><input type="checkbox" data-k="${k}" value="${o}"> ${o}</label>`).join('')}</fieldset>`;
+const ROOMS=["Premium Room","Premium Room with AC","Priority Care Room","Priority Care Room with AC","No preference"];
+const stayHTML=()=>`<div class="g2">${T('in','Check-in date',1,'date')}${T('inT','Check-in time',1,'time')}${T('out','Check-out date',1,'date')}${T('outT','Check-out time',1,'time')}</div>
+ ${L('Preferred room',1,`<select data-k="room" required><option value="">Select…</option>${ROOMS.map(r=>`<option>${r}</option>`).join('')}</select>`,'Final room allotment is confirmed by us based on availability.')}
+ ${C('bring','Checklist to be brought while coming',["Food and Water Bowl","Leash or Chain","Toys or things your pet used to play with","Bed or Mat","Preferred dry foods","Owner's clothes (if your pet has separation anxiety)"],0)}`;
+const petHTML=n=>`<div class="pet card" data-pet><h2>Pet ${n+1}${n?' <button type="button" onclick="this.closest(\'.pet\').remove()">Remove</button>':''}</h2>
+ <h3>Pet information</h3><div class="g2">${T('name','Pet\'s name',1)}${T('breed','Breed',1)}${T('dob','Date of birth',1,'date')}${T('colour','Colour description',1)}</div>
+ ${R('sex','Sex',['Male','Female'],n)}${T('microchip','Microchip number',0)}${FL('photo','Pet photograph',0)}
+ ${T('vacDate','Last vaccination done on',1,'date')}${FL('vaccination','Vaccination card photo',1,'Only upload your pet\'s vaccination record. Without a vaccination record your boarding may get rejected.')}
+ <h3>Diet plan</h3>${T('morning','Morning',0,'text','Favourite food and time to feed')}${T('afternoon','Afternoon',0)}${T('evening','Evening',0)}${T('night','Night',0)}
+ ${C('walk','Walking / potty time',['Morning','Afternoon','Evening','Night'],0)}${T('walkOther','Walking / potty – other time',0)}
+ <h3>Behaviour &amp; health</h3>${C('temp','Temperament of pet',['Friendly with dogs','Friendly with people','Aggressive with dogs','Aggressive with people','Hyper active'],1)}${T('tempOther','Temperament – other',0)}
+ ${R('anxiety','Does your pet have separation anxiety?',['Yes','No','Maybe'],n,'If yes, kindly bring any of your used clothes.')}
+ ${T('boarded','Have you ever boarded your pet before?',1,'text','Write "No", or the boarding centre name and your pet\'s age when first left.')}
+ ${T('history','Any previous history of acute diseases',1,'text','Write "None" if none.')}${T('health','Current pet health status',1,'text','e.g. Normal')}${T('allergies','Does your pet have any infections or allergies?',1,'text','Write "None" if none.')}${T('meds','Any medications to be followed?',0)}
+ ${R('ticks','Does your pet have ticks on them?',['Yes','No','Maybe'],n)}${C('tickTx','Tick treatment done before',['Spot On','Bravecto Tablet','Tick Spray','Tick Shampoo','Other'],0)}</div>`;
+const steps=['s0','s1','s2','s3'];let cur=0,petN=0;
+$('s0').innerHTML=`<h2>1. Owner information</h2><div id="own">${T('email','Email',1,'email')}${T('name','Name',1)}${T('phone','WhatsApp number',1,'tel','10-digit mobile number','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${TA('address','Address',1)}${FL('addrProof','Address proof',1,'Upload a clear photo or PDF (max 4 MB).')}
+ ${T('emname','Emergency contact name (present in Madurai)',1)}${T('emphone','Emergency contact number (present in Madurai)',1,'tel','','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${T('occupation','Occupation',0)}${TA('reason','Reason for boarding',1)}${T('vet','Family veterinarian name & clinic name',1)}
+ ${L('How did you find us?',1,`<select data-k="source" required><option value="">Select…</option><option>Google</option><option>Instagram</option><option>Youtube</option><option>Reference</option><option>Other</option></select>`)}${T('referral','If referred, enter the owner name and pet name',0)}</div>
+ <div class="row"><span></span><button class="pri" type="button" onclick="go(1)">Next: Pet details</button></div>`;
+$('s1').innerHTML=`<div id="pets"></div><button type="button" onclick="addPet()">+ Add another pet</button><div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="button" onclick="go(1)">Next: Stay &amp; payment</button></div>`;
+$('s2').innerHTML=`<h2>3. Stay &amp; booking advance</h2><div id="stay">${stayHTML()}</div>
+ <div class="note" style="margin-top:14px"><b>Booking advance</b> (non-refundable, as per clause 18). Pay by UPI to <b>${CFG.payee}</b> – UPI ID: <b>${CFG.upi}</b><br><a href="upi://pay?pa=${CFG.upi}&pn=${encodeURIComponent(CFG.payee)}&cu=INR">Open UPI app to pay</a></div>
+ ${FL('advance','Booking advance charges paid screenshot',0,'Upload after payment. You can also send it on WhatsApp.')}
+ <div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="button" onclick="go(1)">Next: Terms &amp; Conditions</button></div>`;
+$('s3').innerHTML=`<h2>4. Terms &amp; Conditions</h2><p class="sub">Please read all the terms before submitting.</p><div class="tc"><ol>${TC.map(t=>`<li>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</li>`).join('')}</ol></div>
+ <div id="tcBox"><fieldset><legend>I accept that all the above furnished details are true to the best of my knowledge, and I certify that I have read entire terms and conditions 1 to 20 and I shall abide hereby the terms and conditions clauses contained therein. <b class="r">*</b></legend><label class="opt"><input type="radio" name="agree" data-k="agree" value="Agree" required> Agree</label><label class="opt"><input type="radio" name="agree" data-k="agree" value="Disagree"> Disagree</label></fieldset>
+ ${T('sign','Type your full name as signature',1)}${TA('remarks','Remarks (optional)',0)}</div>
+ <div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="submit" id="sub">Accept &amp; submit registration</button></div><div class="err" id="err"></div>`;
+$('rBox').innerHTML=`<div id="rOwn">${T('phone','WhatsApp number',1,'tel','The number you registered with','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${T('petNames','Pet name(s) to board',1)}</div>`;
+$('rStay').innerHTML=`<div id="rS">${stayHTML()}${TA('remarks','Remarks (optional)',0)}</div>`;
+function addPet(){$('pets').insertAdjacentHTML('beforeend',petHTML(petN++))}addPet();
+function show(i){cur=i;steps.forEach((s,k)=>$(s).hidden=k!==i);[...$('prog').children].forEach((e,k)=>e.className=k<=i?'on':'');window.scrollTo(0,0)}
+function valid(box){for(const e of box.querySelectorAll('input,select,textarea')){if(!e.checkValidity()){e.reportValidity();return false}}
+ for(const g of box.querySelectorAll('fieldset[data-req]')){if(!g.querySelector('input:checked')){alert('Please select at least one: '+g.dataset.req);g.scrollIntoView();return false}}return true}
+function go(d){if(d>0){if(!valid($(steps[cur])))return;if(cur===2&&!datesOk($('stay')))return}show(cur+d)}
+function datesOk(b){const i=b.querySelector('[data-k=in]').value,o=b.querySelector('[data-k=out]').value;if(o<i){alert('Check-out date cannot be before check-in date.');return false}return true}
+function collect(root){const o={};root.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(e.type==='checkbox'){o[k]=o[k]||[];if(e.checked)o[k].push(e.value)}else if(e.type==='radio'){if(e.checked)o[k]=e.value}else o[k]=e.value.trim()});return o}
+function rd(f,res){if(f.size>4e6){res(null);return}const r=new FileReader();r.onload=()=>res({mime:f.type,name:f.name,data:r.result.split(',')[1]});r.readAsDataURL(f)}
+function fdata(f){return new Promise(res=>{if(!f.type.startsWith('image/'))return rd(f,res);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({mime:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg',data:c.toDataURL('image/jpeg',.82).split(',')[1]})};im.onerror=()=>rd(f,res);im.src=u})}
+async function files(root,prefix){const out=[];for(const i of root.querySelectorAll('input[type=file]')){const f=i.files[0];if(!f)continue;const d=await fdata(f);if(!d)throw new Error('"'+f.name+'" is too large (max 4 MB for PDFs). Please upload a photo or a smaller file.');d.field=prefix+i.dataset.f;out.push(d)}return out}
+async function send(p,errEl,btn){btn.disabled=true;errEl.textContent='Submitting… please wait';
+ try{if(!CFG.endpoint)throw new Error('nc');await fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});finish(p,true)}
+ catch(e){errEl.textContent='';btn.disabled=false;if(e.message==='nc'||e instanceof TypeError)finish(p,false);else errEl.textContent=e.message}}
+function wa(p){const o=p.owner,s=p.stay;return 'Boarding registration '+p.ref+'\nOwner: '+(o.name||'')+' ('+o.phone+')\nPets: '+p.pets.map(x=>x.name).join(', ')+'\nCheck-in: '+s.in+' '+s.inT+'\nCheck-out: '+s.out+' '+s.outT+'\nRoom: '+s.room}
+function finish(p,ok){document.querySelectorAll('form').forEach(f=>f.hidden=true);document.querySelector('.tabs').hidden=true;const d=$('done');d.hidden=false;
+ d.innerHTML=`<h2>${ok?'Registration received ✓':'Almost done – please send on WhatsApp'}</h2><p>Reference: <b>${p.ref}</b></p>${ok?'':'<p>We could not send the form automatically. Please send the summary below to us on WhatsApp so your request is not lost.</p><p><a class="pri" style="display:inline-block;padding:11px 18px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none" href="https://wa.me/'+CFG.ownerWhatsApp+'?text='+encodeURIComponent(wa(p))+'">Send on WhatsApp</a></p>'}
+ <div class="note">Your booking is confirmed only after we review your form and confirm on WhatsApp. If you have paid the advance, please keep the payment screenshot handy.</div><p>Thank you for choosing Max Pet Care Madurai 😊💛 Happy Vacations!</p>`}
+$('fn').addEventListener('submit',async e=>{e.preventDefault();if(!valid($('s3')))return;const a=$('tcBox').querySelector('[data-k=agree]:checked');if(!a||a.value!=='Agree'){$('err').textContent='You must agree to the Terms & Conditions to submit.';return}
+ try{const pets=[...document.querySelectorAll('[data-pet]')],ps=[],fl=[];let i=0;for(const b of pets){const c=collect(b);ps.push({name:c.name,breed:c.breed,dob:c.dob,colour:c.colour,sex:c.sex,microchip:c.microchip,vacDate:c.vacDate,diet:{morning:c.morning,afternoon:c.afternoon,evening:c.evening,night:c.night},walk:c.walk,walkOther:c.walkOther,temp:c.temp,tempOther:c.tempOther,anxiety:c.anxiety,boarded:c.boarded,history:c.history,health:c.health,allergies:c.allergies,meds:c.meds,ticks:c.ticks,tickTx:c.tickTx});fl.push(...await files(b,'pet'+(++i)+'_'))}
+  fl.push(...await files($('own'),'owner_'),...await files($('stay'),'stay_'));const t=collect($('tcBox'));
+  await send({ref:'MPC-'+Date.now().toString(36).toUpperCase(),type:'new',submitted:new Date().toISOString(),owner:collect($('own')),pets:ps,stay:collect($('stay')),tc:{agreed:true,signedName:t.sign,remarks:t.remarks,clauses:TC.length},files:fl},$('err'),$('sub'))}
+ catch(x){$('err').textContent=x.message}});
+$('fr').addEventListener('submit',async e=>{e.preventDefault();if(!valid($('fr'))||!datesOk($('rS')))return;
+ try{const o=collect($('rOwn')),s=collect($('rS')),fl=await files($('fr'),'rebook_');
+  await send({ref:'MPC-'+Date.now().toString(36).toUpperCase(),type:'rebook',submitted:new Date().toISOString(),owner:{phone:o.phone},pets:o.petNames.split(/,|&|\band\b/i).map(x=>({name:x.trim()})).filter(x=>x.name),stay:s,remarks:s.remarks,files:fl},$('rErr'),e.submitter||$('fr').querySelector('button.pri'))}
+ catch(x){$('rErr').textContent=x.message}});
+$('mNew').onclick=()=>{$('mNew').className='on';$('mRe').className='';$('fn').hidden=false;$('fr').hidden=true};
+$('mRe').onclick=()=>{$('mRe').className='on';$('mNew').className='';$('fn').hidden=true;$('fr').hidden=false};
 </script></body></html>
