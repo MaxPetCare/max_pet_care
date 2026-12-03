@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding Registration – Max Pet Care Madurai</title>
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--tx:#1f2a24;--mu:#6b7770;--bd:#dcd8cd;--ac:#1f6f5c;--ac2:#e3f1ec;--dg:#b3402f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:6px 0}h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:18px 0 6px;color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 14px}.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;margin-top:12px;font-weight:500;font-size:14px}small{display:block;color:var(--mu);font-weight:400}
+.r{color:var(--dg)}input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=file],select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff;color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:520px){.g2{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{font-weight:500;font-size:14px;padding:0}
+.opt{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:6px}.opt input{width:auto;margin:0}
+button{font:inherit;padding:11px 18px;border-radius:10px;border:1px solid var(--bd);background:#fff;cursor:pointer}button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.prog{display:flex;gap:6px;margin-bottom:14px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--bd)}.prog i.on{background:var(--ac)}
+.tc{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:6px 10px 6px 30px;font-size:14px;background:#fcfcfa}.tc li{margin:7px 0}
+.note{background:var(--ac2);padding:10px 12px;border-radius:8px;font-size:14px}.pet{border-top:3px solid var(--ac)}
+[hidden]{display:none!important}.err{color:var(--dg);font-size:14px;margin-top:8px}
+.back{display:inline-block;margin:0 0 6px;color:var(--ac);font-weight:600;text-decoration:none}</style></head><body><div class="wrap">
+<a class="back" href="boarding.html">← Back to start</a>
+<h1>Max Pet Care Madurai 🐾</h1>
+<p class="sub">Thank you for choosing Max Pet Care Madurai 😊💛 Kindly fill the registration form regarding boarding of your pet. Please read all the terms and conditions before submitting. <b>Your booking is confirmed only after the completion of the boarding form and our confirmation on WhatsApp.</b></p>
+<div class="tabs"><button id="mNew" class="on" type="button">New customer</button><button id="mRe" type="button">Returning customer</button></div>
+
+<form id="fn" novalidate>
+ <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+ <div class="step card" id="s0"></div><div class="step card" id="s1" hidden></div><div class="step card" id="s2" hidden></div><div class="step card" id="s3" hidden></div>
+</form>
+
+<form id="fr" class="card" hidden novalidate>
+ <h2>Returning customer</h2><p class="sub">Your details are already with us. Tell us the pet and the dates.</p>
+ <div id="rBox"></div><div id="rStay"></div>
+ <label>Booking advance payment screenshot<input type="file" data-f="advance" accept="image/*,application/pdf"></label>
+ <div class="row"><span></span><button class="pri" type="submit">Submit request</button></div><div class="err" id="rErr"></div>
+</form>
+
+<div id="done" class="card" hidden></div>
+</div>
+<script>
+const CFG={endpoint:"https://script.google.com/macros/s/AKfycbzXV6teVPi94m8a9ttIjEm0t31w-dgeX335G7XJmuOHnt4D40DQTiZfcN5rBbW0cxF4KA/exec",ownerWhatsApp:"919952731063",upi:"9952731063@okbizaxis",payee:"MAX PET CARE MADURAI"};
+const TC=["Dogs coming to our hostel should be completely vaccinated. (DHLPP, Rabies, Bordatella, Corona etc.)","Dogs should be tick free to maintain the hostel's hygiene.","If your pet found with ticks or fleas, we do charge for tick treatment in our hostel premises and to other boarded dogs.","Healthy dogs are only taken into the hostel.","Pet shouldn't be ill with any known contagious viruses in the last 30 days.","Friendly dogs are preferable.","Complimentary vegetarian meals and eggs will be provided to your pet during their stay. For a non-vegetarian diet, you may supply raw meat, which we will store and cook fresh daily. Alternatively, if you prefer us to provide non-vegetarian meals, we offer only boneless chicken at an additional charge. Please note, the additional charge applies exclusively to boneless chicken. For pets on a specific dry food diet, you are required to supply the particular food at the time of boarding.","Regular Dry food, plate and water bowl of the dog should be brought to the hostel.","Yours pet's place will be available for use from 8:00 am on your arrival date and until 8.00pm on your departure. Therefore, we charge for the day in and out (any part of a day counts as a whole)","Check-in Before 8:00 PM will be considered as full day charge which includes free night stay.","Check-in after 8:00 PM will be considered as Night stay and we charge for the night stay.","We recommend bringing your pet's earlier to help them settle and experience a full day with us.","Pets Boarding late will be charged from the original date of booking.","Temperament / Condition of your pet must be in good condition and of good temperament when entering. In any event of your animal falling ill during boarding we reserve the right to call in a veterinary surgeon. All costs to be borne by the owner. This will include any veterinary call-out charges, transportation etc. We reserve the rights to refuse the boarding of your pet when we feel they are not suitable for Home Boarding.","During your pet's stay if your pet makes any injuries (attack, bite) to our caretaker, Owner will have to bear the medical expenses.","100% of boarding fees has to be paid before check-in.","Boarding fees has to be paid without any dispute.","Booking Advance payment is non-refundable.","Without any prior information if owner failed to pick up their pet for any reasons within the 3 days of notified date, Max Pet Care Madurai will proceed with considering the pet as an abandoned pet in which case, Max Pet Care Madurai has the right to take the dog to a third-party animal shelter and Owner will be charged for abandoning of pet under Section 11 of the Prevention of Cruelty to Animals Act, 1960 (PCA).","Your pet may be recorded on camera and its images or videos may be used for Max Pet Care Madurai's promotional material."];
+const $=id=>document.getElementById(id);
+const L=(t,req,inner,hint='')=>`<label>${t}${req?' <b class="r">*</b>':''}${hint?`<small>${hint}</small>`:''}${inner}</label>`;
+const T=(k,t,req,type='text',hint='',ex='')=>L(t,req,`<input data-k="${k}" type="${type}" ${req?'required':''} ${ex}>`,hint);
+const TA=(k,t,req,hint='')=>L(t,req,`<textarea data-k="${k}" rows="2" ${req?'required':''}></textarea>`,hint);
+const FL=(f,t,req,hint='')=>L(t,req,`<input type="file" data-f="${f}" accept="image/*,application/pdf" ${req?'required':''}>`,hint);
+const R=(k,t,opts,n,hint='')=>`<fieldset><legend>${t} <b class="r">*</b>${hint?`<small>${hint}</small>`:''}</legend>${opts.map(o=>`<label class="opt"><input type="radio" name="${k}${n}" data-k="${k}" value="${o}" required> ${o}</label>`).join('')}</fieldset>`;
+const C=(k,t,opts,req,hint='')=>`<fieldset ${req?`data-req="${t}"`:''}><legend>${t}${req?' <b class="r">*</b>':''}${hint?`<small>${hint}</small>`:''}</legend>${opts.map(o=>`<label class="opt"><input type="checkbox" data-k="${k}" value="${o}"> ${o}</label>`).join('')}</fieldset>`;
+const ROOMS=["Premium Room","Premium Room with AC","Priority Care Room","Priority Care Room with AC","No preference"];
+const stayHTML=()=>`<div class="g2">${T('in','Check-in date',1,'date')}${T('inT','Check-in time',1,'time')}${T('out','Check-out date',1,'date')}${T('outT','Check-out time',1,'time')}</div>
+ ${L('Preferred room',1,`<select data-k="room" required><option value="">Select…</option>${ROOMS.map(r=>`<option>${r}</option>`).join('')}</select>`,'Final room allotment is confirmed by us based on availability.')}
+ ${C('bring','Checklist to be brought while coming',["Food and Water Bowl","Leash or Chain","Toys or things your pet used to play with","Bed or Mat","Preferred dry foods","Owner's clothes (if your pet has separation anxiety)"],0)}`;
+const petHTML=n=>`<div class="pet card" data-pet><h2>Pet ${n+1}${n?' <button type="button" onclick="this.closest(\'.pet\').remove()">Remove</button>':''}</h2>
+ <h3>Pet information</h3><div class="g2">${T('name','Pet\'s name',1)}${T('breed','Breed',1)}${T('dob','Date of birth',1,'date')}${T('colour','Colour description',1)}</div>
+ ${R('sex','Sex',['Male','Female'],n)}${T('microchip','Microchip number',0)}${FL('photo','Pet photograph',0)}
+ ${T('vacDate','Last vaccination done on',1,'date')}${FL('vaccination','Vaccination card photo',1,'Only upload your pet\'s vaccination record. Without a vaccination record your boarding may get rejected.')}
+ <h3>Diet plan</h3>${T('morning','Morning',0,'text','Favourite food and time to feed')}${T('afternoon','Afternoon',0)}${T('evening','Evening',0)}${T('night','Night',0)}
+ ${C('walk','Walking / potty time',['Morning','Afternoon','Evening','Night'],0)}${T('walkOther','Walking / potty – other time',0)}
+ <h3>Behaviour &amp; health</h3>${C('temp','Temperament of pet',['Friendly with dogs','Friendly with people','Aggressive with dogs','Aggressive with people','Hyper active'],1)}${T('tempOther','Temperament – other',0)}
+ ${R('anxiety','Does your pet have separation anxiety?',['Yes','No','Maybe'],n,'If yes, kindly bring any of your used clothes.')}
+ ${T('boarded','Have you ever boarded your pet before?',1,'text','Write "No", or the boarding centre name and your pet\'s age when first left.')}
+ ${T('history','Any previous history of acute diseases',1,'text','Write "None" if none.')}${T('health','Current pet health status',1,'text','e.g. Normal')}${T('allergies','Does your pet have any infections or allergies?',1,'text','Write "None" if none.')}${T('meds','Any medications to be followed?',0)}
+ ${R('ticks','Does your pet have ticks on them?',['Yes','No','Maybe'],n)}${C('tickTx','Tick treatment done before',['Spot On','Bravecto Tablet','Tick Spray','Tick Shampoo','Other'],0)}</div>`;
+const steps=['s0','s1','s2','s3'];let cur=0,petN=0;
+$('s0').innerHTML=`<h2>1. Owner information</h2><div id="own">${T('email','Email',1,'email')}${T('name','Name',1)}${T('phone','WhatsApp number',1,'tel','10-digit mobile number','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${TA('address','Address',1)}${FL('addrProof','Address proof',1,'Upload a clear photo or PDF (max 4 MB).')}
+ ${T('emname','Emergency contact name (present in Madurai)',1)}${T('emphone','Emergency contact number (present in Madurai)',1,'tel','','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${T('occupation','Occupation',0)}${TA('reason','Reason for boarding',1)}${T('vet','Family veterinarian name & clinic name',1)}
+ ${L('How did you find us?',1,`<select data-k="source" required><option value="">Select…</option><option>Google</option><option>Instagram</option><option>Youtube</option><option>Reference</option><option>Other</option></select>`)}${T('referral','If referred, enter the owner name and pet name',0)}</div>
+ <div class="row"><span></span><button class="pri" type="button" onclick="go(1)">Next: Pet details</button></div>`;
+$('s1').innerHTML=`<div id="pets"></div><button type="button" onclick="addPet()">+ Add another pet</button><div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="button" onclick="go(1)">Next: Stay &amp; payment</button></div>`;
+$('s2').innerHTML=`<h2>3. Stay &amp; booking advance</h2><div id="stay">${stayHTML()}</div>
+ <div class="note" style="margin-top:14px"><b>Booking advance</b> (non-refundable, as per clause 18). Pay by UPI to <b>${CFG.payee}</b> – UPI ID: <b>${CFG.upi}</b><br><a href="upi://pay?pa=${CFG.upi}&pn=${encodeURIComponent(CFG.payee)}&cu=INR">Open UPI app to pay</a></div>
+ ${FL('advance','Booking advance charges paid screenshot',0,'Upload after payment. You can also send it on WhatsApp.')}
+ <div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="button" onclick="go(1)">Next: Terms &amp; Conditions</button></div>`;
+$('s3').innerHTML=`<h2>4. Terms &amp; Conditions</h2><p class="sub">Please read all the terms before submitting.</p><div class="tc"><ol>${TC.map(t=>`<li>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</li>`).join('')}</ol></div>
+ <div id="tcBox"><fieldset><legend>I accept that all the above furnished details are true to the best of my knowledge, and I certify that I have read entire terms and conditions 1 to 20 and I shall abide hereby the terms and conditions clauses contained therein. <b class="r">*</b></legend><label class="opt"><input type="radio" name="agree" data-k="agree" value="Agree" required> Agree</label><label class="opt"><input type="radio" name="agree" data-k="agree" value="Disagree"> Disagree</label></fieldset>
+ ${T('sign','Type your full name as signature',1)}${TA('remarks','Remarks (optional)',0)}</div>
+ <div class="row"><button type="button" onclick="go(-1)">Back</button><button class="pri" type="submit" id="sub">Accept &amp; submit registration</button></div><div class="err" id="err"></div>`;
+$('rBox').innerHTML=`<div id="rOwn">${T('phone','WhatsApp number',1,'tel','The number you registered with','pattern="[0-9]{10}" maxlength="10" inputmode="numeric"')}${T('petNames','Pet name(s) to board',1)}</div>`;
+$('rStay').innerHTML=`<div id="rS">${stayHTML()}${TA('remarks','Remarks (optional)',0)}</div>`;
+function addPet(){$('pets').insertAdjacentHTML('beforeend',petHTML(petN++))}addPet();
+function show(i){cur=i;steps.forEach((s,k)=>$(s).hidden=k!==i);[...$('prog').children].forEach((e,k)=>e.className=k<=i?'on':'');window.scrollTo(0,0)}
+function valid(box){for(const e of box.querySelectorAll('input,select,textarea')){if(!e.checkValidity()){e.reportValidity();return false}}
+ for(const g of box.querySelectorAll('fieldset[data-req]')){if(!g.querySelector('input:checked')){alert('Please select at least one: '+g.dataset.req);g.scrollIntoView();return false}}return true}
+function go(d){if(d>0){if(!valid($(steps[cur])))return;if(cur===2&&!datesOk($('stay')))return}show(cur+d)}
+function datesOk(b){const i=b.querySelector('[data-k=in]').value,o=b.querySelector('[data-k=out]').value;if(o<i){alert('Check-out date cannot be before check-in date.');return false}return true}
+function collect(root){const o={};root.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(e.type==='checkbox'){o[k]=o[k]||[];if(e.checked)o[k].push(e.value)}else if(e.type==='radio'){if(e.checked)o[k]=e.value}else o[k]=e.value.trim()});return o}
+function rd(f,res){if(f.size>4e6){res(null);return}const r=new FileReader();r.onload=()=>res({mime:f.type,name:f.name,data:r.result.split(',')[1]});r.readAsDataURL(f)}
+function fdata(f){return new Promise(res=>{if(!f.type.startsWith('image/'))return rd(f,res);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({mime:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg',data:c.toDataURL('image/jpeg',.82).split(',')[1]})};im.onerror=()=>rd(f,res);im.src=u})}
+async function files(root,prefix){const out=[];for(const i of root.querySelectorAll('input[type=file]')){const f=i.files[0];if(!f)continue;const d=await fdata(f);if(!d)throw new Error('"'+f.name+'" is too large (max 4 MB for PDFs). Please upload a photo or a smaller file.');d.field=prefix+i.dataset.f;out.push(d)}return out}
+async function send(p,errEl,btn){btn.disabled=true;errEl.textContent='Submitting… please wait';
+ try{if(!CFG.endpoint)throw new Error('nc');await fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});finish(p,true)}
+ catch(e){errEl.textContent='';btn.disabled=false;if(e.message==='nc'||e instanceof TypeError)finish(p,false);else errEl.textContent=e.message}}
+function wa(p){const o=p.owner,s=p.stay;return 'Boarding registration '+p.ref+'\nOwner: '+(o.name||'')+' ('+o.phone+')\nPets: '+p.pets.map(x=>x.name).join(', ')+'\nCheck-in: '+s.in+' '+s.inT+'\nCheck-out: '+s.out+' '+s.outT+'\nRoom: '+s.room}
+function finish(p,ok){document.querySelectorAll('form').forEach(f=>f.hidden=true);document.querySelector('.tabs').hidden=true;const d=$('done');d.hidden=false;
+ d.innerHTML=`<h2>${ok?'Registration received ✓':'Almost done – please send on WhatsApp'}</h2><p>Reference: <b>${p.ref}</b></p>${ok?'':'<p>We could not send the form automatically. Please send the summary below to us on WhatsApp so your request is not lost.</p><p><a class="pri" style="display:inline-block;padding:11px 18px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none" href="https://wa.me/'+CFG.ownerWhatsApp+'?text='+encodeURIComponent(wa(p))+'">Send on WhatsApp</a></p>'}
+ <div class="note">Your booking is confirmed only after we review your form and confirm on WhatsApp. If you have paid the advance, please keep the payment screenshot handy.</div><p>Thank you for choosing Max Pet Care Madurai 😊💛 Happy Vacations!</p>`}
+$('fn').addEventListener('submit',async e=>{e.preventDefault();if(!valid($('s3')))return;const a=$('tcBox').querySelector('[data-k=agree]:checked');if(!a||a.value!=='Agree'){$('err').textContent='You must agree to the Terms & Conditions to submit.';return}
+ try{const pets=[...document.querySelectorAll('[data-pet]')],ps=[],fl=[];let i=0;for(const b of pets){const c=collect(b);ps.push({name:c.name,breed:c.breed,dob:c.dob,colour:c.colour,sex:c.sex,microchip:c.microchip,vacDate:c.vacDate,diet:{morning:c.morning,afternoon:c.afternoon,evening:c.evening,night:c.night},walk:c.walk,walkOther:c.walkOther,temp:c.temp,tempOther:c.tempOther,anxiety:c.anxiety,boarded:c.boarded,history:c.history,health:c.health,allergies:c.allergies,meds:c.meds,ticks:c.ticks,tickTx:c.tickTx});fl.push(...await files(b,'pet'+(++i)+'_'))}
+  fl.push(...await files($('own'),'owner_'),...await files($('stay'),'stay_'));const t=collect($('tcBox'));
+  await send({ref:'MPC-'+Date.now().toString(36).toUpperCase(),type:'new',submitted:new Date().toISOString(),owner:collect($('own')),pets:ps,stay:collect($('stay')),tc:{agreed:true,signedName:t.sign,remarks:t.remarks,clauses:TC.length},files:fl},$('err'),$('sub'))}
+ catch(x){$('err').textContent=x.message}});
+$('fr').addEventListener('submit',async e=>{e.preventDefault();if(!valid($('fr'))||!datesOk($('rS')))return;
+ try{const o=collect($('rOwn')),s=collect($('rS')),fl=await files($('fr'),'rebook_');
+  await send({ref:'MPC-'+Date.now().toString(36).toUpperCase(),type:'rebook',submitted:new Date().toISOString(),owner:{phone:o.phone},pets:o.petNames.split(/,|&|\band\b/i).map(x=>({name:x.trim()})).filter(x=>x.name),stay:s,remarks:s.remarks,files:fl},$('rErr'),e.submitter||$('fr').querySelector('button.pri'))}
+ catch(x){$('rErr').textContent=x.message}});
+$('mNew').onclick=()=>{$('mNew').className='on';$('mRe').className='';$('fn').hidden=false;$('fr').hidden=true};
+$('mRe').onclick=()=>{$('mRe').className='on';$('mNew').className='';$('fn').hidden=true;$('fr').hidden=false};
+show(0);
+(function(){const t=new URLSearchParams(location.search).get('type');if(t==='returning')$('mRe').click();else if(t==='new')$('mNew').click()})();
+</script></body></html>
