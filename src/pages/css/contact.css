@@ -15,7 +15,7 @@ body {
 .contactpage {
   color: #333;
   font-family: Arial, sans-serif;
-  padding: 120px 125px;
+  padding: 64px 125px;
 }
 
 .contactpage > p:first-child {
@@ -94,15 +94,16 @@ body {
 .contact-form button {
   padding: 12px;
   border: none;
-  background: #1a73e8;
-  color: #fff;
-  font-weight: 600;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--sun-deep);
 }
 
 .contact-form button:hover {
-  background: #155cc0;
+  background: #ffe066;
 }
 
 /* CONTACT BLOCKS */
@@ -143,9 +144,11 @@ body {
 .emailblock a,
 .phoneBlock a,
 .addressBlock p:last-child {
-  color: #1a73e8;
-  text-decoration: none;
-  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--sun-deep);
+  text-underline-offset: 3px;
+  font-weight: 700;
 }
 
 .emailblock a:hover,

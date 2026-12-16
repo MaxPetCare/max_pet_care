@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import './css/contact.css';
+import Icon from '../components/Icon';
 import Header from './layouts/header';
 import Footer from './layouts/footer';
 
@@ -49,7 +50,7 @@ const ContactUs = () => {
           {/* LEFT SIDE */}
           <div className="contact-left">
             <div className="emailblock">
-              <div><i className="fas fa-envelope"></i></div>
+              <div><Icon name="envelope" /></div>
               <div>
                 <p>Email</p>
                 <p>Our friendly team is here to help.</p>
@@ -60,7 +61,7 @@ const ContactUs = () => {
             </div>
 
             <div className="addressBlock">
-              <div><i className="fas fa-map-marker-alt"></i></div>
+              <div><Icon name="location-dot" /></div>
               <div>
                 <p>Office</p>
                 <p>Come say hello at our office HQ.</p>
@@ -74,7 +75,7 @@ const ContactUs = () => {
             </div>
 
             <div className="phoneBlock">
-              <div><i className="fas fa-phone"></i></div>
+              <div><Icon name="phone" /></div>
               <div>
                 <p>Phone</p>
                 <p>Monday - Sunday from 8am to 7pm.</p>

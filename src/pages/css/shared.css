@@ -1,0 +1,15 @@
+/* Buttons + call-to-action band shared by Home and Services */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px;
+  padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 17px; margin: 6px; cursor: pointer;
+  border: 2px solid transparent; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--sun); color: var(--ink); box-shadow: 0 4px 0 var(--sun-deep); }
+.btn.primary:hover { background: #ffe066; }
+.btn.secondary { background: var(--ink); color: #fff; }
+.btn.secondary:hover { background: #333; }
+.btn.secondary .icon { color: var(--sun); }
+.cta { background: var(--sun); color: var(--ink); padding: 56px 20px; text-align: center; position: relative; overflow: hidden; }
+.cta h2 { font-size: clamp(26px, 4vw, 40px); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.cta h2 .icon { font-size: .85em; }
+.cta h3 { font-size: 18px; font-family: var(--font-body); font-weight: 400; margin-top: 12px; }
+.cta-buttons { padding-top: 28px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

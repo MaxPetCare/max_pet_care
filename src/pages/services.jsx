@@ -3,6 +3,9 @@ import './css/services.css';
 import Header from './layouts/header';
 import Footer from './layouts/footer';
 import FAQ from "./FAQ";
+import Icon from '../components/Icon';
+import { BOOK_URL } from '../config';
+import './css/shared.css';
 
 function Services() {
   return (
@@ -19,7 +22,7 @@ function Services() {
         <div className="services-container">
 
           <div className="service-card">
-            <img src="/uploads/pet-boarding-home.jpg" alt="Pet Boarding" />
+            <img src={`${process.env.PUBLIC_URL}/uploads/pet-boarding-home.webp`} alt="Pet Boarding" />
             <h3>Home-Style Pet Boarding</h3>
             <p>
               At Max Pet Care Madurai, we provide a calm, home-based boarding experience 
@@ -28,7 +31,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/premium-room.jpg" alt="Premium Boarding" />
+            <img src={`${process.env.PUBLIC_URL}/uploads/premium-room.webp`} alt="Premium Boarding" />
             <h3>🐾 Boarding Options</h3>
             <p>
               <strong>Premium Room</strong><br />
@@ -46,7 +49,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/pet-care-daily.jpg" alt="Daily Care" />
+            <img src={`${process.env.PUBLIC_URL}/uploads/pet-care-daily.webp`} alt="Daily Care" />
             <h3>Daily Care Routine</h3>
             <p>
               Every stay includes structured daily care to keep your pet active,
@@ -61,7 +64,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/custom-pet-care.jpg" alt="Customized Care" />
+            <img loading="lazy" decoding="async" src={`${process.env.PUBLIC_URL}/uploads/custom-pet-care.webp`} alt="Customized Care" />
             <h3>Personalized Care</h3>
             <p>
               We adapt completely to your pet’s lifestyle:
@@ -75,7 +78,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/puppy-senior-care.jpg" alt="Special Care" />
+            <img loading="lazy" decoding="async" src={`${process.env.PUBLIC_URL}/uploads/puppy-senior-care.webp`} alt="Special Care" />
             <h3>Special Care Support</h3>
             <p>
               Extra attention is given to pets that need it most:
@@ -86,7 +89,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/pet-transport.jpg" alt="Pickup Drop" />
+            <img loading="lazy" decoding="async" src={`${process.env.PUBLIC_URL}/uploads/pet-transport.webp`} alt="Pickup Drop" />
             <h3>Additional Services</h3>
             <p>
               • Pickup & Drop (on request)<br />
@@ -95,7 +98,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/pet-food.jpg" alt="Food Policy" />
+            <img loading="lazy" decoding="async" src={`${process.env.PUBLIC_URL}/uploads/pet-food.webp`} alt="Food Policy" />
             <h3>Food Policy</h3>
             <p>
               We recommend owner-provided food to maintain consistency.
@@ -106,7 +109,7 @@ function Services() {
           </div>
 
           <div className="service-card">
-            <img src="/uploads/pet-policy.jpg" alt="Admission Policy" />
+            <img loading="lazy" decoding="async" src={`${process.env.PUBLIC_URL}/uploads/pet-policy.webp`} alt="Admission Policy" />
             <h3>Admission Guidelines</h3>
             <p>
               • Only healthy & friendly pets are accepted<br />
@@ -124,12 +127,16 @@ function Services() {
       <section className="cta">
         <h2>
           Book Your Pet's Stay Today
-          <i className="fas fa-dog icon"></i>
+          <Icon name="dog" />
         </h2>
 
         <div className="cta-buttons">
+          <a href={BOOK_URL} className="btn secondary">
+            <Icon name="paw" /> Book Now
+          </a>
+
           <a href="tel:9952731063" className="btn secondary">
-            <i className="fas fa-phone-alt"></i> Call Us
+            <Icon name="phone" /> Call Us
           </a>
 
           <a
@@ -138,7 +145,7 @@ function Services() {
             rel="noopener noreferrer"
             className="btn secondary"
           >
-            <i className="fab fa-whatsapp"></i> Message Us
+            <Icon name="whatsapp" /> Message Us
           </a>
         </div>
       </section>
