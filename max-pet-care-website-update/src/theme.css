@@ -1,0 +1,28 @@
+/* ===== Max Pet Care Madurai - shared theme ===== */
+:root {
+  --sun: #ffd83d;
+  --sun-deep: #f2c300;
+  --ink: #17140d;
+  --cream: #fff9e6;
+  --paper: #ffffff;
+  --mute: #5f5a4b;
+  --line: #eadfb4;
+  --wa: #25d366;
+  --font-head: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--ink); background: var(--cream); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; }
+button, input, textarea, select { font: inherit; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.icon { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+.page-loading { min-height: 100vh; background: var(--cream); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
