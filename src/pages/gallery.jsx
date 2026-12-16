@@ -2,59 +2,76 @@ import React from 'react';
 import './css/gallery.css';
 import Header from './layouts/header';
 import Footer from './layouts/footer';
+import Icon from '../components/Icon';
 
-import dog1 from '../uploads/1ba36d16-1c12-4ec1-b526-e0efd4f52dc0.JPG';
-import dog2 from '../uploads/2DB1BBBD-05F4-414C-9997-1D18DDE32A21.PNG';
-import dog3 from '../uploads/9d222b5a-ebf4-45b9-b199-846ee949dde6.JPG';
-import dog4 from '../uploads/50C6E16A-449C-4895-9837-79E8A0ED2FC9.PNG';
-import dog5 from '../uploads/196DB322-C8F2-4A63-A26D-D0F2840138FA.PNG';
-import dog6 from '../uploads/2016-05-12_11.47.02.jpg';
-import dog7 from '../uploads/BC3B1332-4329-4525-9C82-2FE81904D34E.PNG';
-import dog8 from '../uploads/C757D3CB-5016-48E9-8628-7B394CB4F2EB.PNG';
-import dog9 from '../uploads/D820B446-EECC-4528-B9C8-F67EE6B7C604.PNG';
-import dog10 from '../uploads/DCB1F509-384D-4F28-BA3F-205AAF9343B4.PNG';
-import dog11 from '../uploads/DSC05468.JPG';
-import dog12 from '../uploads/IMG_20160811_092944.jpg';
-import dog13 from '../uploads/IMG_20180422_105812.JPG';
-import dog14 from '../uploads/IMG_20190307_100421.jpg';
-import dogVideo from '../uploads/VIDEO-2025-05-03-18-01-59.mov';
+import g01 from '../assets/g01.webp';
+import g02 from '../assets/g02.webp';
+import g03 from '../assets/g03.webp';
+import g04 from '../assets/g04.webp';
+import g05 from '../assets/g05.webp';
+import g06 from '../assets/g06.webp';
+import g07 from '../assets/g07.webp';
+import g08 from '../assets/g08.webp';
+import g09 from '../assets/g09.webp';
+import g10 from '../assets/g10.webp';
+import g11 from '../assets/g11.webp';
+import g12 from '../assets/g12.webp';
+import g13 from '../assets/g13.webp';
+import g14 from '../assets/g14.webp';
+import dogVideo from '../assets/happy-moments.mp4';
+import poster from '../assets/happy-moments-poster.webp';
+
+/* [image, width, height] - all pictures are small WebP files; only the first few load immediately. */
+const images = [
+  [g01, 720, 889],
+  [g02, 675, 900],
+  [g03, 450, 900],
+  [g04, 600, 900],
+  [g05, 600, 900],
+  [g06, 720, 405],
+  [g07, 600, 900],
+  [g08, 600, 900],
+  [g09, 600, 900],
+  [g10, 600, 900],
+  [g11, 720, 540],
+  [g12, 720, 406],
+  [g13, 720, 540],
+  [g14, 450, 900],
+];
 
 export default function Gallery() {
-
-  const images = [
-    dog1, dog2, dog3, dog4, dog5, dog6, dog7,
-    dog8, dog9, dog10, dog11, dog12, dog13, dog14
-  ];
-
   return (
     <div>
       <Header />
 
       <div className="gallery-containeri">
-
         <h1 className="title">
-          <i className="fas fa-paw icon"></i>
+          <Icon name="paw" className="icon" />
           Our Happy Dogs Gallery
         </h1>
 
-        <p className="subtitle">
-          Moments of love, play & care at our dog hostel
-        </p>
+        <p className="subtitle">Moments of love, play & care at our dog hostel</p>
 
         <div className="gallery-gridi">
-          {images.map((img, index) => (
+          {images.map(([img, w, h], index) => (
             <div className="gallery-cardi" key={index}>
-              <img src={img} alt={`dog-${index}`} />
+              <img
+                src={img}
+                width={w}
+                height={h}
+                alt={`Dog at Max Pet Care ${index + 1}`}
+                loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
             </div>
           ))}
         </div>
 
         <div className="video-section">
-          <video controls>
+          <video controls preload="none" poster={poster} playsInline>
             <source src={dogVideo} type="video/mp4" />
           </video>
         </div>
-
       </div>
 
       <Footer />
