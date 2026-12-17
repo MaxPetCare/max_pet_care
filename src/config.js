@@ -8,6 +8,6 @@ export const BOOK_URL = `${process.env.PUBLIC_URL || ''}/boarding.html`;
    GOOGLE_READ_REVIEWS_URL : OPTIONAL. Link for "Read All Google Reviews". If empty, the link Google itself returns for your listing is used.
    GOOGLE_WRITE_REVIEW_URL : Your OFFICIAL "ask for reviews" link copied from your Google Business Profile
                           (Business Profile > Get more reviews > Share review form). If empty, the "Write a Google Review" button is hidden. */
-export const GOOGLE_REVIEWS_API = '';
+export const GOOGLE_REVIEWS_API = 'https://script.google.com/macros/s/AKfycbwFwFsBTrlSREwLclRs5iiaOMQTgHk0s9g7yuyKwgJyk4dtY7S5pKEkTMcPnKz0k3iT/exec';
 export const GOOGLE_READ_REVIEWS_URL = '';
-export const GOOGLE_WRITE_REVIEW_URL = '';
+export const GOOGLE_WRITE_REVIEW_URL = 'https://g.page/r/CZAKlO24ft1LEBM/review';
